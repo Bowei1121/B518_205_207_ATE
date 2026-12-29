@@ -2,16 +2,22 @@
 
 閱讀與離線轉發入口為 `Manual/index.html`（繁中）及 `Manual/index-en.html`（英文）；`docs/manual/` 保存維護流程、摘要與證據。兩版共用 CSS、JavaScript 與圖片，章節 ID／順序相同，停用 JavaScript 仍可閱讀。
 
+## 2026-12-29 更新
+
+- [繁中手冊](../../Manual/index.html)與[英文手冊](../../Manual/index-en.html)共用[截圖目錄](../../Manual/Photo/generated/)與 [manifest](../../Manual/Photo/generated/manifest.json)。每版引用 21 張 HMI 圖和 2 張歷史照片。
+- 圖 2a 補上監控就緒，圖 7a–7c 補上取消、衝突待確認與人工停止可交付。圖 10a 補上確認整輪警報後的狀態。圖 8 採用 `conflict-summary`，在捲動測試完成後回到比較區左緣與明細頂端，保留原測試的捲動證據。
+- 對照 KVM 1.3 的狀態標記、心跳及計時，更新隱藏目錄、啟動復位、衝突、通知及歷史查詢。驗證紀錄見 [VALIDATION_2026-12-29.md](VALIDATION_2026-12-29.md)。
+
 ## 自動產生圖片
 
 從 repo 根目錄，在已登入的 macOS Aqua 桌面執行：
 
 ```zsh
-PYTHON_BIN=/opt/anaconda3/bin/python3
+PYTHON_BIN="B518 Log Solution/.venv-python31210/bin/python"
 "$PYTHON_BIN" "B518 Log Solution/scripts/capture_manual.py"
 ```
 
-`PYTHON_BIN` 可換成安裝 Tk 與 PyObjC Cocoa／Quartz 的 Python 3.9 以上環境；已驗證的本次環境為 Python 3.11.7／Tcl 8.6.12／Tk 8.6。依賴清單見 `B518 Log Solution/requirements/requirements-macos-desktop-tests.txt`。不要使用本機過舊的預設 Python 3.8 執行此產圖流程。沙箱若無法初始化 Aqua，需在允許存取桌面的執行環境重跑；不得把初始化中止當測試通過。
+`PYTHON_BIN` 可換成安裝 Tk 與 PyObjC Cocoa／Quartz 的 Python 3.9 以上環境；本次使用 Python 3.12.10／Tk 8.6。依賴清單見 `B518 Log Solution/requirements/requirements-macos-desktop-tests.txt`。不要使用本機過舊的預設 Python 3.8 執行此產圖流程。沙箱若無法初始化 Aqua，需在允許存取桌面的執行環境重跑；不得把初始化中止當測試通過。
 
 - 腳本分開啟動每個既有測試程序，使用暫存偏好、Session、受控來源與故障，不更改產線配置。
 - 環境變數 `B518_TK_TESTS=1`、`B518_TK_EVIDENCE_DIR` 啟用既有情境截圖，`B518_TK_CAPTURE_METHOD=view-cache` 選用實際 Tk 視窗的 NSWindow.contentView 快取。預設桌面驗收仍使用原 WindowServer 路徑。
@@ -55,7 +61,7 @@ Playwright 需在 Node 的模組搜尋路徑；使用 bundled runtime 時設定 
 
 打包前執行 `python3 "B518 Log Solution/scripts/package_manual.py"`，核對兩語章節、離線資源、圖片 SHA-256 與 ZIP 逐檔內容。
 
-轉發須提供整個 `Manual/`。不包含維護紀錄、測試原始證據或 `.DS_Store`。本機交付包為 `B518_Log_Solution_Manual_2026-10-19.zip`，依 `.gitignore` 不提交。新素材位於全域忽略圖片規則內；須用 `git add -f Manual/Photo/generated/*.png` 明確提交。只提交已檢查過的交付圖，不批次加入所有原始驗收截圖。
+轉發須提供整個 `Manual/`。不包含維護紀錄、測試原始證據或 `.DS_Store`。本機交付包為 `B518_Log_Solution_Manual_2026-12-29.zip`，依 `.gitignore` 不提交。新素材位於全域忽略圖片規則內；須用 `git add -f Manual/Photo/generated/*.png` 明確提交。只提交已檢查過的交付圖，不批次加入所有原始驗收截圖。
 
 ## 2026-10-19 更新
 

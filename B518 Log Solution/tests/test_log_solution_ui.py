@@ -12903,6 +12903,18 @@ class LogSolutionUiTests(unittest.TestCase):
                                 selected_snapshot.pending_conflicts),
                         }, evidence_file, ensure_ascii=False, indent=2)
                         evidence_file.write("\n")
+
+                # Keep the scrolled layout evidence above. Show the column headers
+                # and the first lines of both results in the operator manual.
+                if os.environ.get("B518_TK_CAPTURE_METHOD") == "view-cache":
+                    for language, suffix in ((TRADITIONAL_CHINESE, "zh-TW"), (ENGLISH, "en")):
+                        if language != app.current_language:
+                            self.set_language_for_test_setup(app, root, language)
+                        app.conflict_list.see(17)
+                        app.conflict_comparison.xview_moveto(0)
+                        app.conflict_details.yview_moveto(0)
+                        root.update()
+                        capture(conflict_window, "conflict-summary-{}.png".format(suffix))
             finally:
                 snapshot = rounds.snapshot()
                 for conflict in snapshot.pending_conflicts:

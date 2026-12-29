@@ -1,0 +1,161 @@
+{
+  "screens": [
+    {
+      "scenario": "preparing-stop-review",
+      "round_id": "dd64598681f94f4aa9c8e5aa27491dac",
+      "results": [
+        "STOPPED",
+        "STOPPED"
+      ],
+      "state": "review",
+      "file": "preparing-stop.png",
+      "window_title": "B518 FCT ATE Log Solution-V0.1.0",
+      "window_owner_pid": 17464,
+      "window_bounds": {
+        "X": 1052.0,
+        "Height": 834.0,
+        "Y": 33.0,
+        "Width": 376.0
+      },
+      "physical_pixels": [
+        752,
+        1612
+      ],
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+    },
+    {
+      "scenario": "preparing-stop-cancelled",
+      "round_id": "dd64598681f94f4aa9c8e5aa27491dac",
+      "results": [
+        "STOPPED",
+        "STOPPED"
+      ],
+      "state": "standby",
+      "result_available": false,
+      "file": "preparing-stop-cancelled.png",
+      "window_title": "B518 FCT ATE Log Solution-V0.1.0",
+      "window_owner_pid": 17464,
+      "window_bounds": {
+        "X": 1052.0,
+        "Height": 834.0,
+        "Y": 33.0,
+        "Width": 376.0
+      },
+      "physical_pixels": [
+        752,
+        1612
+      ],
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+    },
+    {
+      "scenario": "mixed-terminal-stop",
+      "round_id": "5b02144382734721822032618ff8054f",
+      "results": [
+        "PASS",
+        "STOPPED"
+      ],
+      "state": "manual_stop_complete",
+      "file": "mixed-terminal-stop.png",
+      "window_title": "B518 FCT ATE Log Solution-V0.1.0",
+      "window_owner_pid": 17464,
+      "window_bounds": {
+        "X": 1052.0,
+        "Height": 834.0,
+        "Y": 33.0,
+        "Width": 376.0
+      },
+      "physical_pixels": [
+        752,
+        1612
+      ],
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+    },
+    {
+      "scenario": "all-terminal-review",
+      "round_id": "04fd604d8c2d49e5a311f7995e7f4790",
+      "results": [
+        "PASS",
+        "FAIL"
+      ],
+      "state": "review",
+      "file": "all-terminal-review.png",
+      "window_title": "B518 FCT ATE Log Solution-V0.1.0",
+      "window_owner_pid": 17464,
+      "window_bounds": {
+        "X": 1052.0,
+        "Height": 834.0,
+        "Y": 33.0,
+        "Width": 376.0
+      },
+      "physical_pixels": [
+        752,
+        1612
+      ],
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+    },
+    {
+      "scenario": "manual-stop-released",
+      "round_id": "04fd604d8c2d49e5a311f7995e7f4790",
+      "results": [
+        "PASS",
+        "FAIL"
+      ],
+      "state": "manual_stop_complete",
+      "file": "manual-stop-released.png",
+      "window_title": "B518 FCT ATE Log Solution-V0.1.0",
+      "window_owner_pid": 17464,
+      "window_bounds": {
+        "X": 1052.0,
+        "Height": 834.0,
+        "Y": 33.0,
+        "Width": 376.0
+      },
+      "physical_pixels": [
+        752,
+        1612
+      ],
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+    }
+  ],
+  "disk_rebuild": [
+    {
+      "round_id": "dd64598681f94f4aa9c8e5aa27491dac",
+      "state": "STOPPED",
+      "manual_stop": true,
+      "result_available": false,
+      "results": [
+        "STOPPED",
+        "STOPPED"
+      ]
+    },
+    {
+      "round_id": "5b02144382734721822032618ff8054f",
+      "state": "STOPPED",
+      "manual_stop": true,
+      "result_available": true,
+      "results": [
+        "PASS",
+        "STOPPED"
+      ]
+    },
+    {
+      "round_id": "04fd604d8c2d49e5a311f7995e7f4790",
+      "state": "STOPPED",
+      "manual_stop": true,
+      "result_available": true,
+      "results": [
+        "PASS",
+        "FAIL"
+      ]
+    }
+  ],
+  "ticket": "LI2",
+  "environment": {
+    "macOS": "15.8.1",
+    "architecture": "x86_64",
+    "python": "3.12.10",
+    "tk": "8.6",
+    "capture": "NSWindow.contentView live Tk view cache"
+  },
+  "physical_kvm_available": false
+}

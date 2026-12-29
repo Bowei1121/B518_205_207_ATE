@@ -38,7 +38,7 @@ class Reader(HTMLParser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
-                        default=REPO / "B518_Log_Solution_Manual_2026-10-19.zip")
+                        default=REPO / "B518_Log_Solution_Manual_2026-12-29.zip")
     args = parser.parse_args()
     manual = REPO / "Manual"
     readers = []

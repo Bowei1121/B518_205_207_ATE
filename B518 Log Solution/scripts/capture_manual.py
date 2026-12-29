@@ -27,7 +27,7 @@ STORIES = (
      {"hf2-alarm-pending": "alarm-pending", "hf2-alarm-acknowledged": "alarm-acknowledged",
       "hf2-session-recovered": "save-recovered"}),
     ("review", "test_hm3_conflict_and_alarm_layout_stays_fixed_across_languages",
-     {"conflict-review": "conflict", "round-alarm": "round-alarm"}),
+     {"conflict-summary": "conflict", "round-alarm": "round-alarm"}),
     ("history", "test_real_tk_history_language_refresh_preserves_draft_snapshot_page_and_detail",
      {"history-events": "history", "app-diagnostics": "diagnostics",
       "history-diagnostics": "history-diagnostics"}),
