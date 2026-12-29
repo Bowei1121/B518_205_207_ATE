@@ -27,6 +27,10 @@ PYTHON_BIN="B518 Log Solution/.venv-python31210/bin/python"
 - 原始證據預設寫在 `docs/manual/evidence/latest/<UTC時間戳>/`。可用 `--evidence /路徑` 與 `--output /路徑` 指定其他位置。
 - manifest 記錄來源 commit、工作目錄是否有修改、原始檔 SHA-256、測試、語言、像素與圖片 SHA-256。`working_tree_dirty=true` 表示使用含未提交變更的工作目錄，不表示 HEAD 已包含全部修改。
 
+### 圖 2、2a、3、4 的狀態檢查
+
+LI1 在來源準備完成前鎖住資料來源，依序檢查主畫面的狀態標記與底部文字。圖 2 為 Preparing，圖 2a、3 都是 Monitoring，圖 4 為 Round Complete。圖 2a 兩格仍為 WAITING，圖 3 的 Slot 1 已進入 TESTING。若顯示不符，產圖流程會中止。從該次 `li1/run.json` 可核對各圖的 `state` 和 `footer`。
+
 ### 素材與情境對照
 
 | 素材 | 來源測試／腳本 | 說明範圍 |
