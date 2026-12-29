@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-29T09:26:18.534968+00:00",
-  "source_commit": "200f2382884abf753ac9f32aa00d0f9791f81f93",
+  "captured_at": "2026-12-29T09:38:36.285644+00:00",
+  "source_commit": "1c208482b56ebdea54cb0d77c3dca7222c00c013",
   "working_tree_dirty": true,
   "source_files": {
     "B518 Log Solution/scripts/capture_manual.py": "d9fef08edaca739a6bafc33f7f6e7f4c55f2dbe3e1cca563b455282713146825",
@@ -8,7 +8,7 @@
     "B518 Log Solution/src/atlas_source_adapter.py": "513c00399a9a6567c82da708b4c871b9030bce9a64a11481a5041adfc321a58c",
     "B518 Log Solution/src/audit_records.py": "8e9dd5f7808f6a47af8756c058c8498db033b38bb5cad91992f1fcb1586d116b",
     "B518 Log Solution/src/b482_source_adapter.py": "04bf73847c93eeee036d2818ba2315c9e3c078933386357c1a7c5e51133df0ed",
-    "B518 Log Solution/src/b518_log_solution.py": "b805fa3a2254f183a8218764ca538821665c15ff7c1fa7dd9349861d889cef88",
+    "B518 Log Solution/src/b518_log_solution.py": "60215541df93a7925f750fe91ce4deced3b744d4958c98f4ce8f6b53a56e9000",
     "B518 Log Solution/src/cleanup_reasons.py": "3806708500ba2c6a57fda1ffd3affe5e76847f07c20566d04524db6e073757e2",
     "B518 Log Solution/src/configured_monitor.py": "109e94d44cd6b23b19404f9f1f7a2f87e26b7bff2e02efb79cd967cbceac0d7d",
     "B518 Log Solution/src/global_hotkey.py": "472324bfe7ad3811beb72202d92930d1e193e7c551f811526efcbb782b8fd64a",
@@ -29,8 +29,8 @@
     "B518 Log Solution/src/rswmt_monitoring.py": "c93494fb3d95dfdf924f79ae303e91d26f6922fec844f199a981c7ea6860fd20",
     "B518 Log Solution/src/rswmt_source_adapter.py": "3592c93fa76bf3da5ca76e6151c7a892e9c0b3634d27fa060297df08333ac312",
     "B518 Log Solution/src/sample_json_monitor.py": "30def7e874d1b154910c926956b4f92233245f00e4253c2476c19b5a7b6c4a68",
-    "B518 Log Solution/tests/test_log_solution_ui.py": "3aab0ba0e94ff565255be4adae0d9ddf62539f62b125fdeb68bbbafa4dee4c01",
-    "B518 Log Solution/tools/smoke_li1_preparation_app.py": "972fec42a9a071f18354c5c7337220fbdd90c3ada12251593826aac24f6efbd1",
+    "B518 Log Solution/tests/test_log_solution_ui.py": "18ac5c72d7a8ffa04fc3549a835ef6bc4b96319380d0503103c78e7582bbae81",
+    "B518 Log Solution/tools/smoke_li1_preparation_app.py": "bbcce79fd8465ce292d99ebcb70c57c64b734531414980f2e4de1b9538d06cf1",
     "B518 Log Solution/tools/smoke_li2_manual_stop_app.py": "645aeb4bb60bc4e59c46ecdec2ee31139183d42ec30e06e97206744ac7fdc170"
   },
   "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:47:00) [Clang 13.0.0 (clang-1300.0.29.30)]",
@@ -47,7 +47,7 @@
         752,
         1612
       ],
-      "sha256": "76d47e4f7a548f828ea59747213554cee766eddd85808888ac85c692358e7571"
+      "sha256": "86d24794cc5bcd9d434dc4bdb32f4aa463404029682e1f028e0fef2cbe75c891"
     },
     {
       "file": "home-en.png",
@@ -124,7 +124,7 @@
         1360,
         1120
       ],
-      "sha256": "ffb2716c5ffc6ea474503873acb550a2761b66eedf917a4bbe87b5b62e911084"
+      "sha256": "95f24e58f94b390a1f4305e9d1b818afca272093f7ffd03ab9b6c6e8fbdcb1f6"
     },
     {
       "file": "alarm-pending-zh-TW.png",
@@ -135,7 +135,7 @@
         1800,
         1240
       ],
-      "sha256": "b44f559a5acb92d658673b04000a51b67d8d603409fad1b43891307d4ce19233"
+      "sha256": "437ae51f923922e7cce3aca65b2a72a84bdd3c375495b71fc18a2d1d60ace466"
     },
     {
       "file": "alarm-pending-en.png",
@@ -146,7 +146,7 @@
         1800,
         1240
       ],
-      "sha256": "07fd91f86a9bfa2c93d86f5ab01c3ad577d7879fe7ef6a3b37c53555829fad6f"
+      "sha256": "0a2c43fa36e632da20af589ecd2dba47e057e984ec7a3b4ba24d4cdef03fcfcf"
     },
     {
       "file": "alarm-acknowledged-zh-TW.png",
@@ -157,7 +157,7 @@
         1800,
         1240
       ],
-      "sha256": "92b39d829e5a9f01389e2611be067d782684dd8f435adb1eef869c6a4afc6e9a"
+      "sha256": "48b2beb0d5753a2e3d949a79b9fd660e52775418664f2404ca6556cb8c9b6bfe"
     },
     {
       "file": "alarm-acknowledged-en.png",
@@ -168,7 +168,7 @@
         1800,
         1240
       ],
-      "sha256": "8a0c5ba0ae6205739dfd518cf183b0f9d7165fb22065d23bff41f2b60a405cdd"
+      "sha256": "ee2b31360dffa55af240a78a1ed7d99333b1a6b4224e8ddba29924431ba1491a"
     },
     {
       "file": "save-recovered-zh-TW.png",
@@ -179,7 +179,7 @@
         1800,
         1240
       ],
-      "sha256": "f3cb77a7bf87491676b5f845dca5e065b38b7eeb08fa04e6ad283ddd13437790"
+      "sha256": "74d0cf1a5180805e0cd55f8982d2568858a24bba66f1f3ca458e47cd34b79927"
     },
     {
       "file": "save-recovered-en.png",
@@ -190,7 +190,7 @@
         1800,
         1240
       ],
-      "sha256": "9ebae3e67476bd3700a5afc1c8bb803ad0bb22f1574dbdea76b7a49239384223"
+      "sha256": "df0d93492f83cb767a2b6b27695327270c1296bba176e97f73ea6aa88d91cb63"
     },
     {
       "file": "conflict-zh-TW.png",
@@ -201,7 +201,7 @@
         1920,
         1200
       ],
-      "sha256": "4cf7cdc9ef9e42794ce0105dac09bece55f80db49a9fd674e7c6cac530dd287d"
+      "sha256": "8efbbb79f9e60cc878bcfa4e55e13d99e240144ad53b80d862589bf125cf2be5"
     },
     {
       "file": "conflict-en.png",
@@ -212,7 +212,7 @@
         1920,
         1200
       ],
-      "sha256": "b0b2f5fb9b6303a7f46fcb359f3752c4c956ca208a1c0576920ec1e790739092"
+      "sha256": "c467fcd6b78d565182423a76dd709c36fb2072fe9cbd815c4ee36e68a81374c2"
     },
     {
       "file": "round-alarm-zh-TW.png",
@@ -223,7 +223,7 @@
         1400,
         680
       ],
-      "sha256": "70f2bc8433f390874f00047ed0e6e63af41ba7f01858e7e3d417e5fbb6c7d98c"
+      "sha256": "c46070529ab6dd3b197b9640d3ca1a3954d09eb75bf585f6535ff6062302fc24"
     },
     {
       "file": "round-alarm-en.png",
@@ -234,7 +234,7 @@
         1400,
         680
       ],
-      "sha256": "8528076e15a75d8d301963c69896f91b76f767a7c54f401668cd83372ad376b5"
+      "sha256": "94efa9b399482fdd83a09ae2a94a25fe0392afd9f6b7997036d1f3a5e98afa7d"
     },
     {
       "file": "history-zh-TW.png",
@@ -245,7 +245,7 @@
         1920,
         1360
       ],
-      "sha256": "6b9c1c9440332bbe42b28a4f67c4991922e2f5f28b1bc5b2277438bcadb876d9"
+      "sha256": "f570141f2eb139fe8e4a7af1227da2a3af2712e47de38dee1fa2124b537d3feb"
     },
     {
       "file": "history-en.png",
@@ -256,7 +256,7 @@
         1920,
         1360
       ],
-      "sha256": "884af1d735b88325e91030551f61ec39a5df4cdd5985da1662c66455343d38fd"
+      "sha256": "4b282f5bfa9265dec3245fe6e17f505e2d826684f4dd5384ca115c26b756492e"
     },
     {
       "file": "diagnostics-zh-TW.png",
@@ -267,7 +267,7 @@
         1800,
         1120
       ],
-      "sha256": "bf9b55dd60160cf0fc57bc92b57366cf87dd0f31ce5a0bbcbdc6ad9180940284"
+      "sha256": "95681c2f093c50148f4a8eca6b1bb236e3d0447c3cfdd71f35e836624ed59e3b"
     },
     {
       "file": "diagnostics-en.png",
@@ -278,7 +278,7 @@
         1800,
         1120
       ],
-      "sha256": "a2eac7f15d350597e412dd17f77a98fd281fe14ad7d4075512ceb4dc8867f521"
+      "sha256": "f0093ae656d7ee6aaf747ccb972ad5d9efac059990063cd4000f040ba0bb4656"
     },
     {
       "file": "history-diagnostics-zh-TW.png",
@@ -289,7 +289,7 @@
         1920,
         1360
       ],
-      "sha256": "b7526ea42feaf46a0b9a3a1c688a82746e55d67cd045cd1956ff86a5dbfe2e1d"
+      "sha256": "2763d0f247b3cef77b613b98b82d8cbf89d600512f9027c058964704c0c92d73"
     },
     {
       "file": "history-diagnostics-en.png",
@@ -300,7 +300,7 @@
         1920,
         1360
       ],
-      "sha256": "ed96b86fd28e5150bf6d7b6b7b51d2b8230f03ed77bbdbd7f6e461a9d0536870"
+      "sha256": "ad9025ac8160aa610ee9aca17fadef04d2688d4ed09bf8cc7d342dcf47314a50"
     },
     {
       "file": "preparing.png",
@@ -322,7 +322,7 @@
         752,
         1612
       ],
-      "sha256": "e4024dfbb0896a018e30dc3c74e229be972a3ab4ad3300a04103046e4905a7b8"
+      "sha256": "b3db32defc48b2348946c3dc99a1400ccec71995e5398e7bfc00ea49c4b2fd62"
     },
     {
       "file": "activity.png",
@@ -333,7 +333,7 @@
         752,
         1612
       ],
-      "sha256": "bb2a7579d2e6867b387a5206f6652c5b12d0a792a2482138220f0196b8bf85cb"
+      "sha256": "0529cf537378de4e879d9da1d56590a354183f0fa6cb26450f4943277e0a35b1"
     },
     {
       "file": "complete.png",
@@ -388,7 +388,7 @@
         752,
         1612
       ],
-      "sha256": "a4e8e5928be1559691ae9c9e8b17019b5fc847ea604efeda1b19cefce5f61b66"
+      "sha256": "ffe679d41e97fcfa7d73cd3a2757001574b197ef03563d4fb92c47e80deaff8c"
     },
     {
       "file": "manual-stop-released.png",
@@ -399,7 +399,7 @@
         752,
         1612
       ],
-      "sha256": "6465f5174ef6b2504b1c0b2b1040dad4675a3a7c808d3728a68cb31017ddc4d0"
+      "sha256": "678ae3b3ae1991c0ede6c69bdd3b22f9432a4bacf5170d6e945b7748ad14c348"
     }
   ]
 }

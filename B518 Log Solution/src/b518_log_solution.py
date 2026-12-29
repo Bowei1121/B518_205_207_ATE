@@ -2066,7 +2066,7 @@ class B518LogSolutionApp:
         for result in snapshot.results:
             self._set_row(result.slot, result.sn, result.status)
         self._render_layout_marker(self._display_capacity())
-        self._render_state_marker(snapshot)
+        marker_state = self._render_state_marker(snapshot)
         if hasattr(self, "reset_start_failure_button"):
             self.reset_start_failure_button.configure(
                 state="normal" if failure is not None and not self._closing_ui else "disabled")
@@ -2080,6 +2080,9 @@ class B518LogSolutionApp:
         elif snapshot.cancellation_available:
             self.start_button.configure(state="disabled")
             self._set_main_monitor_state("monitor.awaiting_manual_cancel")
+        elif (marker_state == MarkerState.MONITORING and not self._closing_ui
+              and self._monitor_state_message in {"monitor.starting", "monitor.preparing"}):
+            self._set_main_monitor_state("monitor.active")
 
     def retry_saves(self) -> None:
         """Ask the shared round coordinator to retry in a background worker."""

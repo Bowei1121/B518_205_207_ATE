@@ -12,32 +12,34 @@
   "screens": [
     {
       "state": "preparing",
-      "round_id": "8c76cd8e3989403aa36018207bcfc7ab",
+      "round_id": "7c424bc6bb9c40a08b2b2b9c2bbf0b0d",
       "start_disabled": true,
       "stop_enabled": true,
       "file": "preparing.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 20048,
+      "window_owner_pid": 22507,
       "tk_root_title": "B518 FCT ATE Log Solution-V0.1.0",
       "physical_pixels": [
         752,
         1612
       ],
-      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot",
+      "footer": "Preparing"
     },
     {
       "state": "monitoring",
-      "round_id": "8c76cd8e3989403aa36018207bcfc7ab",
+      "round_id": "7c424bc6bb9c40a08b2b2b9c2bbf0b0d",
       "factory_calls": 1,
       "file": "monitoring.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 20048,
+      "window_owner_pid": 22507,
       "tk_root_title": "B518 FCT ATE Log Solution-V0.1.0",
       "physical_pixels": [
         752,
         1612
       ],
-      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot",
+      "footer": "Monitoring"
     },
     {
       "state": "monitoring",
@@ -45,13 +47,14 @@
       "slot2": "WAITING",
       "file": "activity.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 20048,
+      "window_owner_pid": 22507,
       "tk_root_title": "B518 FCT ATE Log Solution-V0.1.0",
       "physical_pixels": [
         752,
         1612
       ],
-      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot",
+      "footer": "Monitoring"
     },
     {
       "state": "complete",
@@ -62,13 +65,14 @@
       "result_available": true,
       "file": "complete.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 20048,
+      "window_owner_pid": 22507,
       "tk_root_title": "B518 FCT ATE Log Solution-V0.1.0",
       "physical_pixels": [
         752,
         1612
       ],
-      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot"
+      "capture_source": "NSWindow.contentView live Tk view cache; not WindowServer screenshot",
+      "footer": "Round Complete"
     }
   ]
 }
