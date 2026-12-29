@@ -124,6 +124,17 @@ def main():
                 adapter['monitor'] = original(name, **kwargs)
                 return adapter['monitor']
 
+            def capture_phase(filename, marker, footer):
+                wait_for(root, lambda: app._rendered_marker_state.value == marker,
+                         f'{marker} marker on the dashboard')
+                image = capture(root, evidence / filename)
+                actual = app.monitor_state.cget('text')
+                if app._rendered_marker_state.value != marker or actual != footer:
+                    raise RuntimeError(
+                        f'{filename}: expected {marker}/{footer}, got '
+                        f'{app._rendered_marker_state.value}/{actual}')
+                return dict(image, footer=actual)
+
             with patch.object(registry, 'create_monitor', blocked_factory):
                 app.start_button.invoke()
                 wait_for(root, entered.is_set, 'source preparation gate')
@@ -147,7 +158,7 @@ def main():
                     raise RuntimeError('A button, local/global hotkey, or core start replaced the round')
                 output.append({'state': 'preparing', 'round_id': first_id,
                                'start_disabled': True, 'stop_enabled': True,
-                               **capture(root, evidence / 'preparing.png')})
+                               **capture_phase('preparing.png', 'preparing', 'Preparing')})
                 release.set()
                 wait_for(root, lambda: app.rounds.snapshot().state == RoundState.RUNNING,
                          'MONITORING after source baseline')
@@ -155,7 +166,7 @@ def main():
                 output.append({'state': state_for_round_snapshot(app.rounds.snapshot()).value,
                                'round_id': app.rounds.snapshot().round_id,
                                'factory_calls': len(count),
-                               **capture(root, evidence / 'monitoring.png')})
+                               **capture_phase('monitoring.png', 'monitoring', 'Monitoring')})
 
             monitor = adapter['monitor']
             evidence_detail = {'round_evidence_id': 'LI1-controlled-round'}
@@ -165,7 +176,7 @@ def main():
                      app.status_rows[1]['status'].cget('text') == 'TESTING',
                      'trusted channel activity in snapshot and HMI')
             output.append({'state': 'monitoring', 'slot1': 'TESTING',
-                           'slot2': 'WAITING', **capture(root, evidence / 'activity.png')})
+                           'slot2': 'WAITING', **capture_phase('activity.png', 'monitoring', 'Monitoring')})
 
             monitor.apply_round_result(1, 'PASS', 'LI1-SN-1', 'controlled-source',
                                        evidence_detail, lock_terminal=True)
@@ -181,7 +192,7 @@ def main():
             output.append({'state': state_for_round_snapshot(completed).value,
                            'results': [item.status for item in completed.results],
                            'result_available': completed.result_available,
-                           **capture(root, evidence / 'complete.png')})
+                           **capture_phase('complete.png', 'complete', 'Round Complete')})
         finally:
             release.set()
             app.close()

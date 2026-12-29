@@ -799,6 +799,8 @@ class LogSolutionUiTests(unittest.TestCase):
 
                 elapsed[0] = 1401.0
                 app._apply_round_snapshot(rounds.snapshot())
+                self.assertEqual(app._rendered_marker_state, MarkerState.MONITORING)
+                self.assertEqual(app.monitor_state.cget("text"), "Monitoring")
                 self.assertEqual(app.monitor_elapsed.cget("text"), "15:01")
                 app._select_language(ENGLISH)
                 root.update_idletasks()
@@ -807,6 +809,7 @@ class LogSolutionUiTests(unittest.TestCase):
 
                 app._select_language(TRADITIONAL_CHINESE)
                 root.update_idletasks()
+                self.assertEqual(app.monitor_state.cget("text"), "監控中")
                 self.assertEqual(app.monitor_elapsed.cget("text"), "15:01")
                 self.assertEqual(app.monitor_elapsed.winfo_rootx() +
                                  app.monitor_elapsed.winfo_width(), right_edge)
