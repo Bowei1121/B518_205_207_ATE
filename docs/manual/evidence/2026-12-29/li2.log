@@ -2,7 +2,7 @@
   "screens": [
     {
       "scenario": "preparing-stop-review",
-      "round_id": "dd64598681f94f4aa9c8e5aa27491dac",
+      "round_id": "3b2bd919d79a457fb7f98c7f8a0abe43",
       "results": [
         "STOPPED",
         "STOPPED"
@@ -10,7 +10,7 @@
       "state": "review",
       "file": "preparing-stop.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 17464,
+      "window_owner_pid": 20069,
       "window_bounds": {
         "X": 1052.0,
         "Height": 834.0,
@@ -25,7 +25,7 @@
     },
     {
       "scenario": "preparing-stop-cancelled",
-      "round_id": "dd64598681f94f4aa9c8e5aa27491dac",
+      "round_id": "3b2bd919d79a457fb7f98c7f8a0abe43",
       "results": [
         "STOPPED",
         "STOPPED"
@@ -34,7 +34,7 @@
       "result_available": false,
       "file": "preparing-stop-cancelled.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 17464,
+      "window_owner_pid": 20069,
       "window_bounds": {
         "X": 1052.0,
         "Height": 834.0,
@@ -49,7 +49,7 @@
     },
     {
       "scenario": "mixed-terminal-stop",
-      "round_id": "5b02144382734721822032618ff8054f",
+      "round_id": "6c122becad21482293e29865cd1227b5",
       "results": [
         "PASS",
         "STOPPED"
@@ -57,7 +57,7 @@
       "state": "manual_stop_complete",
       "file": "mixed-terminal-stop.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 17464,
+      "window_owner_pid": 20069,
       "window_bounds": {
         "X": 1052.0,
         "Height": 834.0,
@@ -72,7 +72,7 @@
     },
     {
       "scenario": "all-terminal-review",
-      "round_id": "04fd604d8c2d49e5a311f7995e7f4790",
+      "round_id": "68ca534a721644759886a3d22f453cec",
       "results": [
         "PASS",
         "FAIL"
@@ -80,7 +80,7 @@
       "state": "review",
       "file": "all-terminal-review.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 17464,
+      "window_owner_pid": 20069,
       "window_bounds": {
         "X": 1052.0,
         "Height": 834.0,
@@ -95,7 +95,7 @@
     },
     {
       "scenario": "manual-stop-released",
-      "round_id": "04fd604d8c2d49e5a311f7995e7f4790",
+      "round_id": "68ca534a721644759886a3d22f453cec",
       "results": [
         "PASS",
         "FAIL"
@@ -103,7 +103,7 @@
       "state": "manual_stop_complete",
       "file": "manual-stop-released.png",
       "window_title": "B518 FCT ATE Log Solution-V0.1.0",
-      "window_owner_pid": 17464,
+      "window_owner_pid": 20069,
       "window_bounds": {
         "X": 1052.0,
         "Height": 834.0,
@@ -119,7 +119,7 @@
   ],
   "disk_rebuild": [
     {
-      "round_id": "dd64598681f94f4aa9c8e5aa27491dac",
+      "round_id": "3b2bd919d79a457fb7f98c7f8a0abe43",
       "state": "STOPPED",
       "manual_stop": true,
       "result_available": false,
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "round_id": "5b02144382734721822032618ff8054f",
+      "round_id": "6c122becad21482293e29865cd1227b5",
       "state": "STOPPED",
       "manual_stop": true,
       "result_available": true,
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "round_id": "04fd604d8c2d49e5a311f7995e7f4790",
+      "round_id": "68ca534a721644759886a3d22f453cec",
       "state": "STOPPED",
       "manual_stop": true,
       "result_available": true,

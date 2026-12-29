@@ -1,14 +1,14 @@
 {
-  "captured_at": "2026-12-29T09:13:44.244957+00:00",
-  "source_commit": "e5c924c6942a92ba5e86d6de056076afb6192d14",
+  "captured_at": "2026-12-29T09:26:18.534968+00:00",
+  "source_commit": "200f2382884abf753ac9f32aa00d0f9791f81f93",
   "working_tree_dirty": true,
   "source_files": {
     "B518 Log Solution/scripts/capture_manual.py": "d9fef08edaca739a6bafc33f7f6e7f4c55f2dbe3e1cca563b455282713146825",
-    "B518 Log Solution/src/app_event_store.py": "040f0177f946f6084d935b30424f50f582ec84ec743125621debd428a3c9dd9a",
+    "B518 Log Solution/src/app_event_store.py": "5e3d463ff61ae9bf7f8f2c7f09fb0846644c75ed8f2ae6d17f87e900f18babe1",
     "B518 Log Solution/src/atlas_source_adapter.py": "513c00399a9a6567c82da708b4c871b9030bce9a64a11481a5041adfc321a58c",
     "B518 Log Solution/src/audit_records.py": "8e9dd5f7808f6a47af8756c058c8498db033b38bb5cad91992f1fcb1586d116b",
     "B518 Log Solution/src/b482_source_adapter.py": "04bf73847c93eeee036d2818ba2315c9e3c078933386357c1a7c5e51133df0ed",
-    "B518 Log Solution/src/b518_log_solution.py": "a193851c7fc819266ab4f6a9b41b93c0dd5ede2e5fc395dd4534ba81042fc465",
+    "B518 Log Solution/src/b518_log_solution.py": "b805fa3a2254f183a8218764ca538821665c15ff7c1fa7dd9349861d889cef88",
     "B518 Log Solution/src/cleanup_reasons.py": "3806708500ba2c6a57fda1ffd3affe5e76847f07c20566d04524db6e073757e2",
     "B518 Log Solution/src/configured_monitor.py": "109e94d44cd6b23b19404f9f1f7a2f87e26b7bff2e02efb79cd967cbceac0d7d",
     "B518 Log Solution/src/global_hotkey.py": "472324bfe7ad3811beb72202d92930d1e193e7c551f811526efcbb782b8fd64a",
@@ -20,7 +20,7 @@
     "B518 Log Solution/src/log_monitoring.py": "abd0cfb893dae417513468a75c132f9344c0af8f1e2f794fbd0c8844829b488d",
     "B518 Log Solution/src/machine_profiles.py": "ea8a1ab6c021659360a8e31be678bb2729cba129976bfccc551d42a670b9ec72",
     "B518 Log Solution/src/monitoring_files.py": "3549f3eac768bf2722a6b157a437265f28ec2735789568b7c060672d3d80259b",
-    "B518 Log Solution/src/monitoring_round.py": "593b8ecdd56435ce8f5000a0a7c91f7815e47c1e339a9536910c278563e98b77",
+    "B518 Log Solution/src/monitoring_round.py": "8590e8cd614cf019e71dc838aeea901acc0c6d6cc5f733e2a1d41678ed01239e",
     "B518 Log Solution/src/platform_registry.py": "12e1e92cac0d575aac2745c1245869581851aebe1b9cea25df27dd885d489808",
     "B518 Log Solution/src/round_archival.py": "9d76045a5799cedd6f27f56ce6d0684fe03da5529120b4e70a05d72cd4d82c44",
     "B518 Log Solution/src/round_retention.py": "b89992ef93d364abfae69f3e89ed0ae959610a944c3748f7ed5421367718cdfe",
@@ -29,7 +29,7 @@
     "B518 Log Solution/src/rswmt_monitoring.py": "c93494fb3d95dfdf924f79ae303e91d26f6922fec844f199a981c7ea6860fd20",
     "B518 Log Solution/src/rswmt_source_adapter.py": "3592c93fa76bf3da5ca76e6151c7a892e9c0b3634d27fa060297df08333ac312",
     "B518 Log Solution/src/sample_json_monitor.py": "30def7e874d1b154910c926956b4f92233245f00e4253c2476c19b5a7b6c4a68",
-    "B518 Log Solution/tests/test_log_solution_ui.py": "2d7e6bbb503d6e07d8ea22cd358f6a6e9b7a34d18c67b067a89a23ef41ba394e",
+    "B518 Log Solution/tests/test_log_solution_ui.py": "3aab0ba0e94ff565255be4adae0d9ddf62539f62b125fdeb68bbbafa4dee4c01",
     "B518 Log Solution/tools/smoke_li1_preparation_app.py": "972fec42a9a071f18354c5c7337220fbdd90c3ada12251593826aac24f6efbd1",
     "B518 Log Solution/tools/smoke_li2_manual_stop_app.py": "645aeb4bb60bc4e59c46ecdec2ee31139183d42ec30e06e97206744ac7fdc170"
   },
@@ -47,7 +47,7 @@
         752,
         1612
       ],
-      "sha256": "86d24794cc5bcd9d434dc4bdb32f4aa463404029682e1f028e0fef2cbe75c891"
+      "sha256": "76d47e4f7a548f828ea59747213554cee766eddd85808888ac85c692358e7571"
     },
     {
       "file": "home-en.png",
@@ -124,7 +124,7 @@
         1360,
         1120
       ],
-      "sha256": "785201cc6508056a53f2cfa90fa359b687d9e11c9c05fd665a5769e3c442a33b"
+      "sha256": "ffb2716c5ffc6ea474503873acb550a2761b66eedf917a4bbe87b5b62e911084"
     },
     {
       "file": "alarm-pending-zh-TW.png",
@@ -135,7 +135,7 @@
         1800,
         1240
       ],
-      "sha256": "e7171a981d1cea7e5e1cc8f59be5494fd5eafe143c2b9fbdc8559765984cb1f3"
+      "sha256": "b44f559a5acb92d658673b04000a51b67d8d603409fad1b43891307d4ce19233"
     },
     {
       "file": "alarm-pending-en.png",
@@ -146,7 +146,7 @@
         1800,
         1240
       ],
-      "sha256": "06572f0208ef93dae35b15fa0648ae5ac7930378c6b4553abd03642c82d20807"
+      "sha256": "07fd91f86a9bfa2c93d86f5ab01c3ad577d7879fe7ef6a3b37c53555829fad6f"
     },
     {
       "file": "alarm-acknowledged-zh-TW.png",
@@ -157,7 +157,7 @@
         1800,
         1240
       ],
-      "sha256": "83773b75f61c289e10e357fe8731fa5bbe584a349744ee4230f471cffe960af0"
+      "sha256": "92b39d829e5a9f01389e2611be067d782684dd8f435adb1eef869c6a4afc6e9a"
     },
     {
       "file": "alarm-acknowledged-en.png",
@@ -168,7 +168,7 @@
         1800,
         1240
       ],
-      "sha256": "226d0792fec9918e43f981385b787ff13526f9693cca5eb0c26d5f8f5fd8115b"
+      "sha256": "8a0c5ba0ae6205739dfd518cf183b0f9d7165fb22065d23bff41f2b60a405cdd"
     },
     {
       "file": "save-recovered-zh-TW.png",
@@ -179,7 +179,7 @@
         1800,
         1240
       ],
-      "sha256": "69158c48e07f0335948c3f506d8be53159ef5b7c1dfb2d5e03fefa6a9f7e7536"
+      "sha256": "f3cb77a7bf87491676b5f845dca5e065b38b7eeb08fa04e6ad283ddd13437790"
     },
     {
       "file": "save-recovered-en.png",
@@ -190,7 +190,7 @@
         1800,
         1240
       ],
-      "sha256": "f80abe5f6f0a539901f09394b21938354377b7e0e38b10ef0b330bd65c5ed43c"
+      "sha256": "9ebae3e67476bd3700a5afc1c8bb803ad0bb22f1574dbdea76b7a49239384223"
     },
     {
       "file": "conflict-zh-TW.png",
@@ -201,7 +201,7 @@
         1920,
         1200
       ],
-      "sha256": "4707ceb50de7292c5dcadb8630be53845584a2b18f95b8e33286731fcc39a9e9"
+      "sha256": "4cf7cdc9ef9e42794ce0105dac09bece55f80db49a9fd674e7c6cac530dd287d"
     },
     {
       "file": "conflict-en.png",
@@ -212,7 +212,7 @@
         1920,
         1200
       ],
-      "sha256": "5c2a404ad7095bf3e8f167ac5b5879ac9b512eb8ae0a1593015f4f0bddf66279"
+      "sha256": "b0b2f5fb9b6303a7f46fcb359f3752c4c956ca208a1c0576920ec1e790739092"
     },
     {
       "file": "round-alarm-zh-TW.png",
@@ -223,7 +223,7 @@
         1400,
         680
       ],
-      "sha256": "3fa03f9633253fa56a1dd76ab140d01671a752ae2efaed6f9b16fc54a7810a6b"
+      "sha256": "70f2bc8433f390874f00047ed0e6e63af41ba7f01858e7e3d417e5fbb6c7d98c"
     },
     {
       "file": "round-alarm-en.png",
@@ -234,7 +234,7 @@
         1400,
         680
       ],
-      "sha256": "bfb1b3ed6ddb0759fa24d8a3bc92708dbb75f9926434cab099e0c36264be20af"
+      "sha256": "8528076e15a75d8d301963c69896f91b76f767a7c54f401668cd83372ad376b5"
     },
     {
       "file": "history-zh-TW.png",
@@ -245,7 +245,7 @@
         1920,
         1360
       ],
-      "sha256": "2d3a40ca9c216f006f8c687c30df2c85cc3912d02323ee580df3e10f218db752"
+      "sha256": "6b9c1c9440332bbe42b28a4f67c4991922e2f5f28b1bc5b2277438bcadb876d9"
     },
     {
       "file": "history-en.png",
@@ -256,7 +256,7 @@
         1920,
         1360
       ],
-      "sha256": "f21c379c2708057948163e05cb3d58673950b822ad80e140e47ae87122ac4d4b"
+      "sha256": "884af1d735b88325e91030551f61ec39a5df4cdd5985da1662c66455343d38fd"
     },
     {
       "file": "diagnostics-zh-TW.png",
@@ -267,7 +267,7 @@
         1800,
         1120
       ],
-      "sha256": "85645bf5c794d38106e36906ebae1f7e9a3f6e614d9e4297fa3dd4fedeff683b"
+      "sha256": "bf9b55dd60160cf0fc57bc92b57366cf87dd0f31ce5a0bbcbdc6ad9180940284"
     },
     {
       "file": "diagnostics-en.png",
@@ -278,7 +278,7 @@
         1800,
         1120
       ],
-      "sha256": "96672431eea927b41f54fe74979cfdd8033e9b6df708e6953064881654d2e925"
+      "sha256": "a2eac7f15d350597e412dd17f77a98fd281fe14ad7d4075512ceb4dc8867f521"
     },
     {
       "file": "history-diagnostics-zh-TW.png",
@@ -289,7 +289,7 @@
         1920,
         1360
       ],
-      "sha256": "57ca8ea35ec74daa6d8b5a158932440f6a4515b9d14fae2509d6e14995685bd2"
+      "sha256": "b7526ea42feaf46a0b9a3a1c688a82746e55d67cd045cd1956ff86a5dbfe2e1d"
     },
     {
       "file": "history-diagnostics-en.png",
@@ -300,7 +300,7 @@
         1920,
         1360
       ],
-      "sha256": "1bc49f9ce2bba2de6298f9435b48cedc322520713f3a21df55c476d52eea91b2"
+      "sha256": "ed96b86fd28e5150bf6d7b6b7b51d2b8230f03ed77bbdbd7f6e461a9d0536870"
     },
     {
       "file": "preparing.png",
@@ -366,7 +366,7 @@
         752,
         1612
       ],
-      "sha256": "63df7ae6b4875cda9aefc59a9904d5a5c3c35298b53a50083b18010e88842ff3"
+      "sha256": "04e2e1294ef6c3ffa54d4a234ce9e9c9afc960e22435b0ab18a9604c2148bea3"
     },
     {
       "file": "mixed-terminal-stop.png",
@@ -377,7 +377,7 @@
         752,
         1612
       ],
-      "sha256": "4ade359b51aaf66ba5db194ff839ae54eda2a0742e26ad16e957fabf1fb0861e"
+      "sha256": "4cecfc12e8e845ab32e407c91c1516cf941695053486f47c6d941b99e9e97d53"
     },
     {
       "file": "all-terminal-review.png",
@@ -388,7 +388,7 @@
         752,
         1612
       ],
-      "sha256": "ffe679d41e97fcfa7d73cd3a2757001574b197ef03563d4fb92c47e80deaff8c"
+      "sha256": "a4e8e5928be1559691ae9c9e8b17019b5fc847ea604efeda1b19cefce5f61b66"
     },
     {
       "file": "manual-stop-released.png",
@@ -399,7 +399,7 @@
         752,
         1612
       ],
-      "sha256": "678ae3b3ae1991c0ede6c69bdd3b22f9432a4bacf5170d6e945b7748ad14c348"
+      "sha256": "6465f5174ef6b2504b1c0b2b1040dad4675a3a7c808d3728a68cb31017ddc4d0"
     }
   ]
 }
