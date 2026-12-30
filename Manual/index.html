@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="B518 Log Solution 離線使用手冊">
-  <title>B518 Log Solution｜使用手冊</title>
+  <meta name="description" content="B518 Log Solution · 現場操作與交接手冊">
+  <title>B518 Log Solution ｜ 現場操作與交接手冊</title>
   <link rel="stylesheet" href="manual.css">
   <link rel="stylesheet" href="patch.css">
 </head>
@@ -15,70 +15,313 @@
   </div>
   <a class="skip-link" href="#content">跳至主要內容</a>
   <header class="hero">
-    <div><p class="eyebrow">B518 Log Solution · v0.1.0</p><h1>使用手冊</h1><p class="lead">操作、配置、輪次處置、紀錄查詢與復原。含自動測試產生的目前 App 圖片，可離線閱讀。</p></div>
-    <div class="meta"><span>文件更新</span><strong>2026-12-29</strong><span>適用程式版本</span><strong>0.1.0</strong></div>
+    <div><p class="eyebrow">B518 Log Solution · v0.1.0</p><h1>現場操作與交接手冊</h1><p class="lead">接班先看速查表。每輪照順序操作，遇到問題就查畫面上的文字。換線設定和程式原理在手冊後半部。</p></div>
+    <div class="meta"><span>文件更新</span><strong>2026-12-30</strong><span>適用程式版本</span><strong>0.1.0</strong></div>
   </header>
   <div class="layout">
-    <aside class="sidebar" aria-label="文件導覽"><button class="nav-toggle" type="button" aria-expanded="false">章節導覽</button><nav><a href="#hmi">認識目前的主畫面</a><a href="#te">開始前確認</a><a href="#quick-start">每輪操作流程</a><a href="#profiles">工程師配置：編輯、驗證與套用</a><a href="#paths">平台路徑與期限</a><a href="#results">Slot 結果與 KVM 判讀</a><a href="#rounds">人工停止、取消與啟動故障復位</a><a href="#troubleshooting">結果衝突與警報處置</a><a href="#recovery">通知與恢復</a><a href="#history">歷史事件查詢與 App 診斷</a><a href="#retention">輪次紀錄保存與清理</a><a href="#comparison">歷史實機結果對照</a><a href="#feedback">回報與保存證據</a><a href="#developer">資料流與狀態責任</a><a href="#maintenance">文件版本與素材範圍</a></nav></aside>
+    <aside class="sidebar" aria-label="文件導覽"><button class="nav-toggle" type="button" aria-expanded="false">章節導覽</button><nav><strong>當班操作</strong><a href="#handover">機台旁速查表</a><a href="#hmi">主畫面先看哪裡</a><a href="#te">接班先核對這四件事</a><a href="#quick-start">怎麼開始測試、看進度</a><a href="#results">每格結果怎麼看</a><strong>異常處理與交接</strong><a href="#rounds">停止、取消、啟動失敗</a><a href="#troubleshooting">出現「待確認」怎麼辦？</a><a href="#recovery">紀錄沒存好或無法關閉</a><a href="#feedback">交班要留下什麼？</a><a href="#history">怎麼查上一班的紀錄</a><strong>工程師換線設定</strong><a href="#profiles">換線時怎麼設定工站</a><a href="#paths">去哪裡找檔案、要等多久</a><a href="#comparison">實例：機台編號和畫面位置</a><a href="#retention">要把紀錄留多久？</a><strong>畫面原理與維護</strong><a href="#kvm">黑白方格和色帶怎麼讀</a><a href="#developer">為什麼要先等、再核對？</a><a href="#maintenance">手冊版本與離線使用</a></nav></aside>
     <main id="content">
-      <section id="hmi"><h2>認識目前的主畫面</h2><p>主畫面用來查看本輪 Log 結果與提供 KVM 讀取。操作員選「專案＋機型」，工程師維護配置；開始監控不會啟動 ATE。本文依目前原始碼與實際 Tk 測試畫面更新。</p><p class="note">除「實機結果對照」的歷史照片外，新圖片均由自動測試開啟實際 App 產生。測試使用隔離資料、受控 Log／故障；SN、路徑、長訊息為範例。這些圖片不代表產線實測或實體 KVM 取像驗收。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/home-zh-TW.png" alt="圖 1：主畫面寬度固定為 376 點。上方是專案、機型與 KVM 標記，下方是通道明細、監控計時與保存狀態。" data-caption="圖 1：主畫面寬度固定為 376 點。上方是專案、機型與 KVM 標記，下方是通道明細、監控計時與保存狀態。"><figcaption>圖 1：主畫面寬度固定為 376 點。上方是專案、機型與 KVM 標記，下方是通道明細、監控計時與保存狀態。 </figcaption></figure><div class="table-wrap"><table><thead><tr><th>區域</th><th>用途</th></tr></thead><tbody><tr><td>⚙️ 設定</td><td>工程師配置、事件與 Session、輪次紀錄保存期限。</td></tr><tr><td>⚠️ 待確認</td><td>開啟待確認候選。數字是待處理提示；關閉視窗不會解決衝突。</td></tr><tr><td>🔔 通知與恢復</td><td>查看警報、保存／封存失敗與恢復操作；數字可能同時包含不同待處理事項。</td></tr><tr><td>🌐 語言</td><td>切換繁體中文／English；已開視窗同步更新，狀態名稱、SN 與來源資料不改寫。</td></tr><tr><td>專案／機型</td><td>選擇工程師已準備的配置。機型是 DFU／FCT／BT 工站類型，不是產品型號。</td></tr><tr><td>KVM 與明細</td><td>色帶與定位標記固定；最多 20 個位置，明細可捲動，容量外固定黑色。</td></tr><tr><td>開始監控／停止、重試保存、App 診斷</td><td>建立／停止本輪；依故障狀態重試保存，或開啟 App 診斷查看原因。</td></tr></tbody></table></div></section>
+      <section id="handover"><h2>機台旁速查表</h2>
+<div class="sheet-id">B518 Log Solution · v0.1.0　 /　2026-12-30</div>
+<p>一次放進治具、一起測試的產品叫「一輪」。Log Solution 會讀取測試機寫下的紀錄（Log），把每片產品的結果顯示在對應的位置。</p>
+<h3>每輪照這個順序做</h3>
+<ol class="steps">
+<li><strong>核對工站。</strong>確認專案、機型和治具相符。上一輪還有待確認的項目，先處理完再開始。</li>
+<li><strong>先按「開始監控」。</strong>看到「準備中」先等。等到底部顯示「監控中」，核對機型下方靠右兩組方格中的左組。上排全黑、下排全白時，依工站流程開測。</li>
+<li><strong>逐片核對。</strong>等「本輪完成」，比對位置（Slot）、序號（SN）和測試結果。確認衝突及警報都已處理，再核對「完整保存」。</li>
+</ol>
+<p class="note"><strong>「停止」只會停收紀錄。</strong>要停測試機，請依機台流程操作並確認機台已停。</p>
+<h3>遇到狀況先看這裡</h3>
+<div class="table-wrap"><table><thead><tr><th>畫面或狀況</th><th>現場怎麼做</th></tr></thead><tbody>
+<tr><td>想中途停下來</td><td>按「停止」。已完成的結果保留。記下 STOPPED 的位置與序號，請負責人判斷是否重測。</td></tr>
+<tr><td>提示要取消本輪</td><td>先核對這批產品。看到「請先在本機取消本輪」時，按「取消未確認輪次並保留紀錄」並確認。保留這批產品給負責人核對。</td></tr>
+<tr><td>顯示「啟動失敗」</td><td>拍下錯誤，核對專案、機型和資料夾。請工程師排除原因後，按「確認並復位啟動故障」，再按「開始監控」。</td></tr>
+<tr><td>待確認或鈴鐺有數字</td><td>先保留這批產品。按三角形查結果衝突，按鈴鐺查警報或保存問題。無法核對時，拍下畫面找工程師。</td></tr>
+</tbody></table></div>
+<p><strong>例子</strong>　第 1 片已通過，第 2 片還在測。按「停止」後，第 1 片保留 PASS，第 2 片顯示 STOPPED。STOPPED 表示中途停止，不能當成產品測試失敗（FAIL）。</p>
+<div class="shift-lines"><span>日期／班別</span><span>機台編號</span><span>交班人</span><span>接班人</span><span>未完成事項、位置與序號</span><span>下一步及負責人</span><span>下次確認時間及聯絡方式</span></div>
+<p class="field-links"><a href="#quick-start">看開測步驟</a><a href="#rounds">停止或取消</a><a href="#feedback">複製交班單</a><a href="B518-Quick-Guide-zh-TW.pdf">列印這一頁（A4 PDF）</a></p>
+</section>
 
-      <section id="te"><h2>開始前確認</h2><ol class="steps"><li>核對程式版本、專案與機型，確認 Log 目錄存在且可讀。</li><li>確認配置的容量、來源映射與實際治具一致；容量不等於本輪實際投入數量。</li><li>先處理上一輪待確認事項與啟動故障；保存失敗另外依通知與恢復處理。</li><li>確認 KVM 能看見固定看板。App 會在關鍵事件回到前景，但不永久置頂或強制鍵盤焦點。</li></ol></section>
+      <section id="hmi"><h2>主畫面先看哪裡</h2>
+<p>先看上方選了哪個專案、哪種工站，再看下方這一批的進度。畫面中央每一列代表治具上一個放產品的位置，英文叫 Slot。點圖可以放大。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/home-zh-TW.png" width="752" height="1612" alt="圖 1：上方選專案和機型。中間看位置、結果和產品序號，底部看目前進度及紀錄是否存好。" data-caption="圖 1：上方選專案和機型。中間看位置、結果和產品序號，底部看目前進度及紀錄是否存好。"><figcaption>圖 1：上方選專案和機型。中間看位置、結果和產品序號，底部看目前進度及紀錄是否存好。</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>找哪裡</th><th>可以做什麼</th></tr></thead><tbody>
+<tr><td>專案、機型</td><td>照工站資料選。「機型」指 DFU、FCT、BT 等測試站別。拿到產品型號時，先確認它要在哪一站測。</td></tr>
+<tr><td>主畫面下方</td><td>看「準備中」「監控中」「本輪完成」等文字。旁邊的時間從按下開始並受理後就累計，包含準備時間。</td></tr>
+<tr><td>⚠️ 待確認</td><td>同一位置有不同的結果時，按這裡查看兩份紀錄。</td></tr>
+<tr><td>🔔 通知與恢復</td><td>查看整批測試的警報、哪些紀錄沒存好，以及可以重試的項目。</td></tr>
+<tr><td>⚙️ 設定</td><td>查看這次操作的紀錄。配置和保存天數由負責工程師維護。</td></tr>
+<tr><td>🌐 語言</td><td>切換繁體中文和英文。序號、檔名和測試代碼會保留原文。</td></tr>
+</tbody></table></div>
+<p>現場把負責接收結果的電腦叫「上位機」。它透過 KVM 看見本站畫面，靠上方色帶和黑白方格辨認每一格和整批進度。<a href="#kvm">看黑白方格對照表</a>。</p>
+</section>
 
-      <section id="quick-start"><h2>每輪操作流程</h2><ol class="steps"><li>在主畫面選專案與機型。沒有合適配置時，請工程師依下一節建立。</li><li>按「開始監控」或 Command + Shift + M。看到「啟動中」或「準備中」時，先等來源準備完成。狀態列右側的監控時間包含準備時間。</li><li>確認本輪底部顯示「監控中」（Monitoring），且右側兩組標記中的左組上排全黑、下排全白（圖 2a），再啟動 ATE。</li><li>核對 Slot、SN 與狀態。只見一個 PASS 不等於整輪可交付；所有位置定案、同輪可靠且無待確認才可取用。</li><li>異常時依結果衝突、警報、取消或啟動故障復位指引處理。每次新輪都要明確再次開始，不會自動重測。</li></ol><figure><img class="manual-image" loading="lazy" src="Photo/generated/preparing.png" alt="圖 2：來源準備中，開始按鈕鎖定；此時仍不可啟動 ATE。" data-caption="圖 2：來源準備中，開始按鈕鎖定；此時仍不可啟動 ATE。"><figcaption>圖 2：來源準備中，開始按鈕鎖定；此時仍不可啟動 ATE。 自動測試素材；英文 UI。</figcaption></figure><figure><img class="manual-image" loading="lazy" src="Photo/generated/monitoring.png" alt="圖 2a：底部顯示 Monitoring，兩個通道都在 WAITING。此時可以啟動 ATE。" data-caption="圖 2a：底部顯示 Monitoring，兩個通道都在 WAITING。此時可以啟動 ATE。"><figcaption>圖 2a：底部顯示 Monitoring，兩個通道都在 WAITING。此時可以啟動 ATE。 自動測試素材；英文 UI。</figcaption></figure><p class="note">「監控中」表示 Log 來源已就緒。圖 2a 的兩個通道仍在等待，圖 3 才看到通道 1 的測試活動。若底部文字與標記不一致，先暫停開測，記錄版本、畫面與輪次編號。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/activity.png" alt="圖 3：底部維持 Monitoring。通道 1 已收到 SN 並顯示 TESTING，通道 2 仍在 WAITING。" data-caption="圖 3：底部維持 Monitoring。通道 1 已收到 SN 並顯示 TESTING，通道 2 仍在 WAITING。"><figcaption>圖 3：底部維持 Monitoring。通道 1 已收到 SN 並顯示 TESTING，通道 2 仍在 WAITING。 自動測試素材；英文 UI。</figcaption></figure><figure><img class="manual-image" loading="lazy" src="Photo/generated/complete.png" alt="圖 4：兩個通道都已 PASS，底部顯示 Round Complete，計時停止。" data-caption="圖 4：兩個通道都已 PASS，底部顯示 Round Complete，計時停止。"><figcaption>圖 4：兩個通道都已 PASS，底部顯示 Round Complete，計時停止。 自動測試素材；英文 UI。</figcaption></figure></section>
+      <section id="te"><h2>接班先核對這四件事</h2>
+<ol class="steps">
+<li><strong>看交班紀錄。</strong>上一批若有未處理的警報、序號爭議或保存失敗，先問清楚哪幾片需要保留。</li>
+<li><strong>對機台。</strong>核對程式版本、專案、機型和治具能放幾片。找不到對應選項時，請工程師確認。</li>
+<li><strong>對位置。</strong>請用本站已核對過的樣品，確認測試機的通道、主畫面的位置和產品序號能一一對上。</li>
+<li><strong>看畫面。</strong>確認上方黑白標記和色帶都看得到，測試機存放紀錄的資料夾也能打開。</li>
+</ol>
+<p class="note">例如治具可以放 6 片，這次只放 4 片。容量仍是 6。交接時要寫清楚哪 4 個位置有放產品。</p>
+<p>如果這台工站接上讀畫面的電腦，開測前請確認主畫面沒被其他視窗擋住。發生關鍵事件時，程式會把主畫面帶到前面，之後你仍可以切換視窗。查完資料，記得把主畫面切回來。</p>
+</section>
 
-      <section id="profiles"><h2>工程師配置：編輯、驗證與套用</h2><p>⚙️ →「工程師配置」。配置包含專案、機型、測試平台、容量、來源位置映射、路徑及三種期限。不是原先只選工站和兩個路徑的設定頁。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/configuration-zh-TW.png" alt="圖 5：目前工程師配置頁；測試畫面顯示的是範例草稿，正式環境須填入實際路徑。" data-caption="圖 5：目前工程師配置頁；測試畫面顯示的是範例草稿，正式環境須填入實際路徑。"><figcaption>圖 5：目前工程師配置頁；測試畫面顯示的是範例草稿，正式環境須填入實際路徑。 </figcaption></figure><ol class="steps"><li>按「載入已保存配置」選取要修改的配置，核對專案／機型、平台與容量（1–20）。</li><li>設定來源位置到畫面位置的映射，例如 1:1, 2:2；依平台使用的來源編號配置，不能只照測試機畫面列號猜測。</li><li>按路徑旁的「瀏覽」，選取實際根目錄。macOS 選擇器會顯示隱藏資料夾，取消會保留草稿原值。設定開始等待、測試上限、整輪上限，皆為正整數秒。</li><li>先「驗證草稿」，再「套用並保存」；草稿驗證會檢查配置與路徑結構，按「開始監控」後才會檢查目錄可讀性。取消不套用草稿，保存失敗時原有效配置保留。</li><li>匯出可攜配置供工程部署；匯入後核對本機路徑並確認有效選擇。「重新載入部署配置」用於重讀已保存資料，修改前注意尚未套用的草稿。</li></ol><p class="note">每輪開始時固定配置快照；運行中修改配置不回頭改寫本輪。偏好與配置保存在 ~/Library/Application Support/B518LogSolution/preferences.json。</p></section>
+      <section id="quick-start"><h2>怎麼開始測試、看進度</h2>
+<p>程式要先認得哪些檔案是上一批留下的，才知道接下來哪些紀錄屬於這一批。這就是先按「開始監控」、等到「監控中」才開測的原因。</p>
+<h3>第一步　選好專案和機型，按「開始監控」</h3>
+<p>也可按 Command + Shift + M。看到「啟動中」或「準備中」時先等。若顯示「啟動失敗」，跳到<a href="#rounds">啟動失敗的處理步驟</a>。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/preparing.png" width="752" height="1612" alt="圖 2：底部顯示 Preparing（準備中）。請等畫面變成圖 2a 再開測。" data-caption="圖 2：底部顯示 Preparing（準備中）。請等畫面變成圖 2a 再開測。"><figcaption>圖 2：底部顯示 Preparing（準備中）。請等畫面變成圖 2a 再開測。 （英文畫面）</figcaption></figure>
+<h3>第二步　確認「監控中」，再啟動測試機</h3>
+<p>看機型下方靠右的兩組小方格。左組上排全黑、下排全白，底部也顯示「監控中」，就能依現場流程開測。若兩處顯示不一致，先暫停開測，拍下整個畫面並通知工程師。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/monitoring.png" width="752" height="1612" alt="圖 2a：Monitoring 表示程式已準備好讀紀錄。兩個位置都還在 WAITING，接著才啟動測試機。" data-caption="圖 2a：Monitoring 表示程式已準備好讀紀錄。兩個位置都還在 WAITING，接著才啟動測試機。"><figcaption>圖 2a：Monitoring 表示程式已準備好讀紀錄。兩個位置都還在 WAITING，接著才啟動測試機。 （英文畫面）</figcaption></figure>
+<h3>第三步　確認哪幾片已經在測</h3>
+<p>比對測試機與畫面上的序號。看到 TESTING 或收到這一輪的有效結果，才知道程式已讀到測試活動。有些機台會直接送出結果，畫面可能跳過 TESTING。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/activity.png" width="752" height="1612" alt="圖 3：第 1 格已讀到序號，顯示 TESTING。第 2 格仍在 WAITING。底部持續顯示 Monitoring。" data-caption="圖 3：第 1 格已讀到序號，顯示 TESTING。第 2 格仍在 WAITING。底部持續顯示 Monitoring。"><figcaption>圖 3：第 1 格已讀到序號，顯示 TESTING。第 2 格仍在 WAITING。底部持續顯示 Monitoring。 （英文畫面）</figcaption></figure>
+<h3>第四步　整批結束後逐片核對</h3>
+<p>看到「本輪完成」後，逐一比對已放產品的位置、序號和結果，確認紀錄存好。若顯示「待確認」，先看<a href="#troubleshooting">衝突和警報</a>。下一批要重新按「開始監控」。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/complete.png" width="752" height="1612" alt="圖 4：兩格都是 PASS，底部顯示 Round Complete。其他輪次即使有 FAIL，也可能顯示本輪完成。" data-caption="圖 4：兩格都是 PASS，底部顯示 Round Complete。其他輪次即使有 FAIL，也可能顯示本輪完成。"><figcaption>圖 4：兩格都是 PASS，底部顯示 Round Complete。其他輪次即使有 FAIL，也可能顯示本輪完成。 （英文畫面）</figcaption></figure>
+</section>
 
-      <section id="paths"><h2>平台路徑與期限</h2><p class="note warning">以下是 B482 產線路徑範例，與自動測試畫面的隔離路徑不同。其他專案須依自己的部署選取。</p><div class="table-wrap"><table><thead><tr><th>平台／機型</th><th>即時來源</th><th>最終結果來源</th></tr></thead><tbody><tr><td>Atlas / DFU, FCT</td><td><code>/Users/gdlocal/Library/Logs/Atlas/active</code></td><td><code>/Users/gdlocal/Library/Logs/Atlas/unit-archive</code></td></tr><tr><td>BT</td><td><code>/vault/B482_RFTEST/TestData</code> （CaseInfo 選填，建議填）</td><td><code>/vault/B482_RFTEST/TestData</code></td></tr></tbody></table></div><p>Atlas 的 active 與 final 都要正確設定；final 欄位的 unitest 提示不代表所有部署的實際目錄名稱。BT 的 TestData 與 CaseInfo 範例都選同一個 TestData 根目錄；若只有最終匯出檔，不會由複製時間推定 TESTING，也可能在結果抵達前達到開始期限。</p><div class="table-wrap"><table><thead><tr><th>期限</th><th>計算與處置</th></tr></thead><tbody><tr><td>開始等待</td><td>從本輪受理開始計算，包含準備時間。整輪都無可信活動／有效結果時停止來源、未開始位置定案 NOTEST 並要求人工確認。部分位置已活動時，其餘未開始位置依期限定案 NOTEST，不額外判成整輪未開測。</td></tr><tr><td>測試上限</td><td>從各位置首次可信活動起算；COMPLETING 不重設。單一位置到期為 TIMEOUT，其他位置繼續。</td></tr><tr><td>整輪上限</td><td>從共同起點計算。仍有未完成位置時，停止來源並保留終態，其餘依活動證據定 NOTEST／TIMEOUT，建立整輪警報。已全部定案、只剩衝突時，不把它變成人工確認倒數。</td></tr></tbody></table></div><p>內建／遷移後預設：DFU 開始 30／測試 480 秒；B518/FCT 120／480 秒；BT 30／240 秒。整輪預設 7200 秒。有效值以所選配置為準，工程師可調整。</p></section>
+      <section id="results"><h2>每格結果怎麼看</h2>
+<p><strong>先看哪一片，再看結果。</strong>Slot 是治具位置，SN 是產品序號。比方說 Slot 1 顯示 PASS，請先確認旁邊的 SN 就是放在第 1 格的那一片。</p>
+<div class="table-wrap"><table><thead><tr><th>畫面文字</th><th>意思</th><th>下一步</th></tr></thead><tbody>
+<tr><td><span class="state waiting">WAITING</span></td><td>還沒讀到這格開始測試的紀錄。</td><td>這格有放產品嗎？有的話，核對測試機是否已開測。</td></tr>
+<tr><td><span class="state testing">TESTING</span></td><td>已看到測試活動。</td><td>核對序號，等最後結果。</td></tr>
+<tr><td><span class="state completing">COMPLETING</span></td><td>測試活動結束，程式還在等結果檔。</td><td>等畫面更新。這時還不能當作通過。</td></tr>
+<tr><td><span class="state pass">PASS</span></td><td>這格通過。</td><td>核對序號，等這批結果都能使用。</td></tr>
+<tr><td><span class="state fail">FAIL</span></td><td>這格判定失敗。Atlas 也可能因結束前讀不到可靠序號而給 FAIL。</td><td>依現場規定處理。若缺序號，附上測試機的原始紀錄請工程師查。</td></tr>
+<tr><td><span class="state notest">NOTEST</span></td><td>測試機回報沒測，或時間內沒讀到開測紀錄。</td><td>先看這格有沒有放產品，再查測試機紀錄。</td></tr>
+<tr><td><span class="state timeout">TIMEOUT</span></td><td>已看到測試活動，但超過時間還沒收到完整結果。</td><td>看機台是否仍在測，請工程師查結果檔是否太晚寫入。</td></tr>
+<tr><td><span class="state stopped">STOPPED</span></td><td>按停止時，這格還沒完成。</td><td>記下位置和序號，依現場規定決定是否重測。</td></tr>
+</tbody></table></div>
+<p class="note">例如一個治具放了 4 片，其中 3 片已經 PASS，最後 1 片還是 TESTING。這時先等第 4 片的結果。如果畫面跳出「待確認」，先查清楚原因再交給下一站。</p>
+<h3>怎麼跟下一班說？</h3><p>例如這次看到 TIMEOUT，可以說「第 2 格有開始測，但等到時間到了還沒收到結果。測試機有沒有寫出最後那個檔案，還要請工程師查。」交班時把看到的現象和仍要查的原因分開寫，接班的人就知道先看哪裡。</p>
+</section>
 
-      <section id="results"><h2>Slot 結果與 KVM 判讀</h2><div class="table-wrap"><table><thead><tr><th>狀態</th><th>意義與下一步</th></tr></thead><tbody><tr><td><span class="state waiting">WAITING</span></td><td>尚無此位置的可信活動；檢查測試機是否開測及路徑。</td></tr><tr><td><span class="state testing">TESTING</span></td><td>有可信活動，仍待最終結果；核對 SN。</td></tr><tr><td><span class="state completing">COMPLETING</span></td><td>活動結束／等待最終結果的過渡狀態，可能短暫出現；不是 PASS。</td></tr><tr><td><span class="state pass">PASS</span> / <span class="state fail">FAIL</span></td><td>平台最終判定。FAIL 亦可能是 Atlas 活動結束前未讀到可信 SN；仍須核對整輪是否可交付。</td></tr><tr><td><span class="state notest">NOTEST</span></td><td>平台明確無測試，或期限內未觀察到可信測試。應查看事件中的來源原因，不能全部當成同一種空料。</td></tr><tr><td><span class="state timeout">TIMEOUT</span></td><td>有活動的位置超時；不等於產品 FAIL。檢查 Log 是否遲到或 ATE 停住。</td></tr><tr><td><span class="state stopped">STOPPED</span></td><td>人員停止時尚未完成的位置。已完成 PASS／FAIL／NOTEST／TIMEOUT 保留。</td></tr></tbody></table></div><h3>KVM 新排列</h3><p>每排固定十格：容量 1–10 顯示一排，11–20 顯示兩排；第一排 Slot 1–10，第二排 11–20。容量外格位固定黑色，明細捲動不會移動色帶與定位點。已取消舊七格模式，辨識端必須使用同版契約。</p><p>KVM 1.3 在機型下方、右側定位點左邊有兩組四格標記。左組顯示整輪狀態，右組顯示畫面心跳。</p><div class="table-wrap"><table><thead><tr><th>狀態標記的黑格位置</th><th>整輪狀態</th></tr></thead><tbody><tr><td>左上、右下</td><td>待命</td></tr><tr><td>右列</td><td>準備中</td></tr><tr><td>上排</td><td>監控中</td></tr><tr><td>左列</td><td>待確認</td></tr><tr><td>右上、左下</td><td>正常完成</td></tr><tr><td>下排</td><td>人工停止可交付</td></tr></tbody></table></div><p>右組心跳每 0.5 秒換一次圖樣，待命與結束後仍會變化。主畫面下方的分:秒從受理開始算到停止讀 Log，含準備時間，後續人工確認與保存重試不計入。請以可信 Log 確認 ATE 開測，交付前核對整輪狀態與各通道結果。</p></section>
+      <section id="rounds"><h2>停止、取消、啟動失敗</h2>
+<p class="note"><strong>「停止」只停收紀錄，測試機可能還在跑。</strong>需要停機時，請照測試機的停機流程操作並確認機台已停。</p>
+<div class="table-wrap"><table><thead><tr><th>看到什麼</th><th>按哪個按鈕</th><th>按下後會怎樣</th></tr></thead><tbody>
+<tr><td>正在測，想中途結束</td><td>停止</td><td>已完成的結果保留，還在測的格子會變成 STOPPED。</td></tr>
+<tr><td>畫面要求先取消本輪</td><td>取消未確認輪次並保留紀錄</td><td>留著紀錄供查詢，這一輪的結果不能再拿來判定產品。</td></tr>
+<tr><td>啟動失敗，已排除原因</td><td>確認並復位啟動故障</td><td>留下錯誤紀錄並回到待命。確認可以重開後，再按「開始監控」。</td></tr>
+</tbody></table></div>
 
-      <section id="rounds"><h2>人工停止、取消與啟動故障復位</h2><div class="table-wrap"><table><thead><tr><th>情況</th><th>應如何處理</th></tr></thead><tbody><tr><td>已監控就緒後人工停止</td><td>按停止後保留終態，未完成改 STOPPED，整輪保留 manual_stop 原因。全部位置定案且無待確認時可以交付，但與正常完成不同；重工範圍由操作員決定。</td></tr><tr><td>準備中停止／無法確認本輪就緒</td><td>不能因畫面已有色塊就取用。待來源返回並完成必要處置後，按「取消未確認輪次並保留紀錄」，再開始新輪。</td></tr><tr><td>取消本輪</td><td>明確放棄後續交付並保留紀錄；不是刪除、改 FAIL 或自動重測。</td></tr><tr><td>啟動失敗</td><td>依錯誤訊息核對專案、機型與失敗路徑。到「設定 → 工程師配置」修正路徑並套用，確認權限後按「確認並復位啟動故障」。結束失敗請求或取消已建立失敗輪次，保留證據；復位不會自行重啟 ATE。重開 App 後仍可依保存故障處理。</td></tr></tbody></table></div><figure><img class="manual-image" loading="lazy" src="Photo/generated/mixed-terminal-stop.png" alt="圖 6：人工停止後保留既有終態，未完成位置成為 STOPPED。" data-caption="圖 6：人工停止後保留既有終態，未完成位置成為 STOPPED。"><figcaption>圖 6：人工停止後保留既有終態，未完成位置成為 STOPPED。 自動測試素材；英文 UI。</figcaption></figure><figure><img class="manual-image" loading="lazy" src="Photo/generated/preparing-stop.png" alt="圖 7：準備中停止仍待確認，不可強制交付不確定的同輪結果。" data-caption="圖 7：準備中停止仍待確認，不可強制交付不確定的同輪結果。"><figcaption>圖 7：準備中停止仍待確認，不可強制交付不確定的同輪結果。 自動測試素材；英文 UI。</figcaption></figure><figure><img class="manual-image" loading="lazy" src="Photo/generated/preparing-stop-cancelled.png" alt="圖 7a：取消後回到待命，保留 STOPPED 紀錄。核對配置後再按「開始監控」。" data-caption="圖 7a：取消後回到待命，保留 STOPPED 紀錄。核對配置後再按「開始監控」。"><figcaption>圖 7a：取消後回到待命，保留 STOPPED 紀錄。核對配置後再按「開始監控」。 自動測試素材；英文 UI。</figcaption></figure><figure><img class="manual-image" loading="lazy" src="Photo/generated/all-terminal-review.png" alt="圖 7b：兩個通道已有 PASS／FAIL，左列全黑代表待確認。按 ⚠️ 處理剩餘的 1 筆衝突。" data-caption="圖 7b：兩個通道已有 PASS／FAIL，左列全黑代表待確認。按 ⚠️ 處理剩餘的 1 筆衝突。"><figcaption>圖 7b：兩個通道已有 PASS／FAIL，左列全黑代表待確認。按 ⚠️ 處理剩餘的 1 筆衝突。 自動測試素材；英文 UI。</figcaption></figure><figure><img class="manual-image" loading="lazy" src="Photo/generated/manual-stop-released.png" alt="圖 7c：逐筆處理衝突後，下排全黑代表人工停止可交付，保留原有 PASS／FAIL。" data-caption="圖 7c：逐筆處理衝突後，下排全黑代表人工停止可交付，保留原有 PASS／FAIL。"><figcaption>圖 7c：逐筆處理衝突後，下排全黑代表人工停止可交付，保留原有 PASS／FAIL。 自動測試素材；英文 UI。</figcaption></figure></section>
+<p>如果按鈕是灰色，先看底部提示。無法判斷時，拍下畫面、記下時間，交給工程師確認。</p><h3>例子：兩片一起測，只有一片測完</h3>
+<p>第 1 片已經 PASS，第 2 片仍在 TESTING。這時按「停止」，第 1 片保留 PASS，第 2 片變成 <strong>STOPPED（中途停止）</strong>。先把第 2 片的序號記下來，交班時說清楚它還沒測完。</p><p>已經有最後結果的格子會保留 PASS、FAIL、NOTEST 或 TIMEOUT。請依現場規定逐片判斷是否重測。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/mixed-terminal-stop.png" width="752" height="1612" alt="圖 6：第 1 片已通過。第 2 片測到一半被停止，所以顯示 STOPPED。交班時記下第 2 片的序號。" data-caption="圖 6：第 1 片已通過。第 2 片測到一半被停止，所以顯示 STOPPED。交班時記下第 2 片的序號。"><figcaption>圖 6：第 1 片已通過。第 2 片測到一半被停止，所以顯示 STOPPED。交班時記下第 2 片的序號。 （英文畫面）</figcaption></figure>
+<p>先核對每格都屬於這一批，再看有沒有衝突或警報。每格都已經有結果、該核對的都處理完，接收結果的電腦（上位機）才能讀取這次人工停止的紀錄。交班時請註明中途停止的原因。</p>
+<h3>畫面要求取消這一輪</h3>
+<p>例如還在準備時就按了停止，程式無法確認檔案屬於哪一批。先把這批產品分開放，請負責人核對。若處理完逾時警報後，底部也顯示要先取消本輪，請照以下步驟做。</p>
+<ol class="steps">
+<li>核對測試機有沒有開測，記下時間、治具位置與產品序號。若測試機已經開測，先請負責人核對原始紀錄。</li>
+<li>如果有衝突或警報，先依<a href="#troubleshooting">待確認的處理步驟</a>逐項核對。確認這一輪的結果不能使用，才按「取消未確認輪次並保留紀錄」，再到跳出的視窗按「是」確認。</li>
+<li>等畫面回到「待命」。這次的紀錄會留給工程師查原因，上位機無法再取用這一輪的結果。確認下一輪可以開始後，再按「開始監控」。</li>
+</ol>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/preparing-stop.png" width="752" height="1612" alt="圖 7：底部要求取消本輪。按畫面中可用的「取消未確認輪次並保留紀錄」，再確認一次。" data-caption="圖 7：底部要求取消本輪。按畫面中可用的「取消未確認輪次並保留紀錄」，再確認一次。"><figcaption>圖 7：底部要求取消本輪。按畫面中可用的「取消未確認輪次並保留紀錄」，再確認一次。 （英文畫面）</figcaption></figure>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/preparing-stop-cancelled.png" width="752" height="1612" alt="圖 7a：畫面顯示 Standby（待命），兩個位置仍保留 STOPPED。按「開始監控」才會建立下一輪。" data-caption="圖 7a：畫面顯示 Standby（待命），兩個位置仍保留 STOPPED。按「開始監控」才會建立下一輪。"><figcaption>圖 7a：畫面顯示 Standby（待命），兩個位置仍保留 STOPPED。按「開始監控」才會建立下一輪。 （英文畫面）</figcaption></figure>
+<h3>剛按開始就跳出「啟動失敗」</h3><p>例如測試機改把檔案存在別處，程式卻還在找舊資料夾。「復位」的意思是告訴程式「我已處理這次錯誤，可以再試一次」。只按復位，程式下次仍會找原來的資料夾。</p>
+<ol class="steps">
+<li>先拍下完整錯誤訊息。核對專案和機型，看看程式指出哪個資料夾打不開。</li>
+<li>請工程師確認資料夾存在、目前帳號可以讀取。如果選錯路徑，到「設定 → 工程師配置」修改後按「套用並保存」。</li>
+<li>排除原因後，按「確認並復位啟動故障」。程式會保留錯誤紀錄。回到「待命」後，再按「開始監控」並等到監控中。</li>
+</ol>
+<p>如果重開程式還有故障提示，按上面三步處理。取消和復位後，程式會等你再按「開始監控」。請等「監控中」後才依現場流程開測。</p>
+<h3>已經有 PASS、FAIL，為什麼還不能交給下一站？</h3>
+<p>同一個位置可能先收到一份結果，稍後又收到不同的結果。先按 ⚠️ 核對兩份紀錄。每一筆都處理完，才能知道上位機最後會拿到哪一份。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/all-terminal-review.png" width="752" height="1612" alt="圖 7b：畫面已有 PASS 和 FAIL。看下方待確認訊息，還有 1 筆衝突要處理。" data-caption="圖 7b：畫面已有 PASS 和 FAIL。看下方待確認訊息，還有 1 筆衝突要處理。"><figcaption>圖 7b：畫面已有 PASS 和 FAIL。看下方待確認訊息，還有 1 筆衝突要處理。 （英文畫面）</figcaption></figure>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/manual-stop-released.png" width="752" height="1612" alt="圖 7c：本例核對後保留原結果。狀態標記下排全黑，表示上位機可以讀取這次人工停止的結果。" data-caption="圖 7c：本例核對後保留原結果。狀態標記下排全黑，表示上位機可以讀取這次人工停止的結果。"><figcaption>圖 7c：本例核對後保留原結果。狀態標記下排全黑，表示上位機可以讀取這次人工停止的結果。 （英文畫面）</figcaption></figure>
+<p class="note"><strong>交班時說清楚按了哪個按鈕。</strong>「我按了停止，第 2 片還沒測完」和「我已取消這一輪，留下紀錄給工程師查」的後續處理不同。碰到啟動失敗，請交代原本的錯誤、誰排除了原因，以及復位後有沒有再試過。</p>
+</section>
 
-      <section id="troubleshooting"><h2>結果衝突與警報處置</h2><h3>同輪結果衝突</h3><p>同一位置收到與已鎖定結果不一致的候選時，程式保留原結果並進入待確認。按 ⚠️「待確認」，在左側選一筆。先在右上比較原結果與新候選的結果、SN、來源時間與檔名，再到右下核對同輪證據、完整路徑與來源識別。來源檔名相同不代表來源相同；必要時展開／捲動原文。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/conflict-zh-TW.png" alt="圖 8：左側選取衝突，右上比較原結果與新候選，右下核對同輪證據與完整路徑。" data-caption="圖 8：左側選取衝突，右上比較原結果與新候選，右下核對同輪證據與完整路徑。"><figcaption>圖 8：左側選取衝突，右上比較原結果與新候選，右下核對同輪證據與完整路徑。 </figcaption></figure><ol class="steps"><li>先確認選中的是要處理的候選；多筆候選須逐筆核對。</li><li>確認可信且屬於本輪才按「採用新候選」，否則按「保留原結果」。缺少可靠同輪證據時不能強制採用，按鈕會依條件停用。</li><li>關閉衝突視窗只暫時收起，按 ⚠️ 可重開；不會自動放行。</li></ol><h3>整輪警報</h3><p>開始期限內完全無活動，或整輪上限到期仍有未完成位置，會停止來源並建立警報。這不直接證明 ATE 硬體故障。先看原因及各位置結果，排除問題後按「確認整輪警報」。來源尚在準備、位置尚未定案時確認可能停用。確認只處理警報，不會替你解決其他衝突，也不會啟動新輪。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/round-alarm-zh-TW.png" alt="圖 9：整輪監控逾時警報，與產品 FAIL 分開處理。" data-caption="圖 9：整輪監控逾時警報，與產品 FAIL 分開處理。"><figcaption>圖 9：整輪監控逾時警報，與產品 FAIL 分開處理。 </figcaption></figure></section>
+      <section id="troubleshooting"><h2>出現「待確認」怎麼辦？</h2>
+<p>先看底部寫「衝突」還是「整輪警報」。同時出現就兩項都要處理。拿不準時，拍下畫面和產品序號，請負責工程師一起核對。</p>
+<h3>⚠️ 同一個位置出現兩份不同的結果</h3>
+<ol class="steps">
+<li>按「待確認」，在左邊選一筆。右上方並排列出原結果和後來收到的結果。</li>
+<li>比對產品序號、測試時間和來源檔名，再捲動右下方核對完整路徑與本輪編號。舉例來說，兩個資料夾都可能有一個叫 result.csv 的檔案。</li>
+<li>有權處理的人員確認新資料確實屬於這一批且正確，才按「採用新候選」。核對後確定原資料正確，就按「保留原結果」。若無法判斷，保留待確認並交給工程師。</li>
+<li>逐筆處理到清單清空。按「關閉」後，尚未處理的項目仍會保留。</li>
+</ol>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/conflict-zh-TW.png" width="1920" height="1200" alt="圖 8：左側選一筆，右上比對兩份結果，右下查看檔案來自哪裡。若按鈕不能按，請工程師核對紀錄。" data-caption="圖 8：左側選一筆，右上比對兩份結果，右下查看檔案來自哪裡。若按鈕不能按，請工程師核對紀錄。"><figcaption>圖 8：左側選一筆，右上比對兩份結果，右下查看檔案來自哪裡。若按鈕不能按，請工程師核對紀錄。</figcaption></figure>
+<h3>🔔 整批等太久，跳出警報</h3>
+<p>整批都沒看到開測紀錄，或時間到了還有產品沒測完，程式就會停止收集並跳出警報。先看測試機是否在跑，再查它有沒有寫出這一批的紀錄。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/round-alarm-zh-TW.png" width="1400" height="680" alt="圖 9：先看警報原因和輪次編號。這個例子是整批超過時間上限。" data-caption="圖 9：先看警報原因和輪次編號。這個例子是整批超過時間上限。"><figcaption>圖 9：先看警報原因和輪次編號。這個例子是整批超過時間上限。</figcaption></figure>
+<p>按鈴鐺，選對這一輪。查明原因、處理完問題後，按「確認整輪警報」。按鈕呈灰色時，先等程式整理完結果。若仍無法按，保留畫面並通知工程師。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/alarm-pending-zh-TW.png" width="1800" height="1240" alt="圖 10：選取左側警報，查看右邊的輪次、時間和原因。" data-caption="圖 10：選取左側警報，查看右邊的輪次、時間和原因。"><figcaption>圖 10：選取左側警報，查看右邊的輪次、時間和原因。</figcaption></figure>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/alarm-acknowledged-zh-TW.png" width="1800" height="1240" alt="圖 10a：看到「已確認」後，再看有沒有結果衝突或取消提示。按下確認後，程式會等你操作下一步。" data-caption="圖 10a：看到「已確認」後，再看有沒有結果衝突或取消提示。按下確認後，程式會等你操作下一步。"><figcaption>圖 10a：看到「已確認」後，再看有沒有結果衝突或取消提示。按下確認後，程式會等你操作下一步。</figcaption></figure>
+</section>
 
-      <section id="recovery"><h2>通知與恢復</h2><p>看到紅字閃爍提示時，按 🔔 開啟「通知與恢復」。通知數不只代表警報，也可能包含 Session、稽核或封存待恢復項目；請讀取各頁籤的原因與可用操作。關閉視窗不等於確認，重開仍保留待辦。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/alarm-pending-zh-TW.png" alt="圖 10：「通知與恢復」中的未確認警報；明確確認後才解除該項。" data-caption="圖 10：「通知與恢復」中的未確認警報；明確確認後才解除該項。"><figcaption>圖 10：「通知與恢復」中的未確認警報；明確確認後才解除該項。 </figcaption></figure><figure><img class="manual-image" loading="lazy" src="Photo/generated/alarm-acknowledged-zh-TW.png" alt="圖 10a：核對輪次後按「確認整輪警報」。清單與按鈕顯示「已確認」後，仍須逐筆處理 ⚠️ 的衝突。" data-caption="圖 10a：核對輪次後按「確認整輪警報」。清單與按鈕顯示「已確認」後，仍須逐筆處理 ⚠️ 的衝突。"><figcaption>圖 10a：核對輪次後按「確認整輪警報」。清單與按鈕顯示「已確認」後，仍須逐筆處理 ⚠️ 的衝突。 </figcaption></figure><ol class="steps"><li>警報頁：核對 round_id 與原因；確認只解除該筆警報。</li><li>保存／封存頁：選擇失敗項目，看診斷後重試。保存完整性與結果是否可取用分開判斷，不能只看 Slot 顏色。</li><li>重試成功後核對狀態；仍失敗時保留視窗與錯誤資料，不要用新輪蓋掉問題。</li><li>關閉 App 時會停止收集並等待 App 診斷與輪次紀錄保存。若顯示失敗，記下「原始保存診斷」，修復路徑或磁碟後按「重試保存」。按「取消關閉」可返回主畫面，待保存工作會繼續，已停止的來源需另行啟動。</li></ol><figure><img class="manual-image" loading="lazy" src="Photo/generated/save-recovered-zh-TW.png" alt="圖 11：受控 Session 保存失敗經重試後恢復的畫面。" data-caption="圖 11：受控 Session 保存失敗經重試後恢復的畫面。"><figcaption>圖 11：受控 Session 保存失敗經重試後恢復的畫面。 </figcaption></figure></section>
+      <section id="recovery"><h2>紀錄沒存好或無法關閉</h2>
+<p>產品有測試結果、電腦有把結果存好，是兩件要分開檢查的事。舉例來說，第 1 格可以是 PASS，電腦卻因為磁碟空間不足，無法寫進紀錄。</p>
+<ol class="steps">
+<li>看到紅字閃爍，按 🔔「通知與恢復」。核對發生時間和輪次編號，記下錯誤原文。</li>
+<li>若是警報，回到<a href="#troubleshooting">整輪警報</a>。若是保存或封存失敗，請工程師先確認磁碟空間和資料夾寫入權限。封存就是把這一輪的資料整理好，留供日後查詢。</li>
+<li>選擇失敗的紀錄，依畫面按重試。回主畫面確認保存狀態。若仍失敗，請保留錯誤畫面，填寫<a href="#feedback">交班單</a>。</li>
+</ol>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/save-recovered-zh-TW.png" width="1800" height="1240" alt="圖 11：這個例子重試後已存好。確認自己處理的是同一輪，再交接給下一班。" data-caption="圖 11：這個例子重試後已存好。確認自己處理的是同一輪，再交接給下一班。"><figcaption>圖 11：這個例子重試後已存好。確認自己處理的是同一輪，再交接給下一班。</figcaption></figure>
+<h3>關閉時一直顯示保存中</h3>
+<p>程式會先停止讀取，再等紀錄寫完。若顯示失敗，記下「原始保存診斷」。修好後按「重試保存」。要回主畫面查資料，按「取消關閉」。程式仍會繼續保存，重新監控時要再按「開始監控」。</p>
+<p>鈴鐺旁邊的數字包含警報、這次操作的檔案（Session）、處理過程和封存等問題。關閉視窗後，未完成的項目仍會留下。重新開啟時用本輪編號 <code>round_id</code> 找回同一筆。</p>
+<p><strong>還有保存失敗時，請先保留這個畫面。</strong>把工站、時間、錯誤訊息和本輪編號交給工程師，核對保存結果後再依現場流程開始下一輪。</p>
+</section>
 
-      <section id="history"><h2>歷史事件查詢與 App 診斷</h2><p>歷史事件查詢從已保存的輪次事件及 App 事件讀取，不是依 SN 統計良率的生產報表。從「設定 → 事件與 Session → 瀏覽歷史事件」開啟；App 診斷也可由主畫面進入。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/history-zh-TW.png" alt="圖 12：歷史事件的日期查詢、分頁、選取事件與原文詳細資料。" data-caption="圖 12：歷史事件的日期查詢、分頁、選取事件與原文詳細資料。"><figcaption>圖 12：歷史事件的日期查詢、分頁、選取事件與原文詳細資料。 </figcaption></figure><ol class="steps"><li>選擇起訖日期，按「查詢歷史紀錄」；等待首批資料公布後即可讀取，後續批次可能仍在準備。</li><li>用分頁切換資料，選擇一筆查看詳細內容。後續頁尚未準備時依畫面等待，不要把載入中當成沒有事件。</li><li>查詢結果與順序固定。要看新事件，按「重新整理歷史紀錄」。</li><li>查詢中可按「取消查詢」。若後續頁面載入失敗，按「重試未完成頁面」接續原查詢，已顯示的內容仍可閱讀。索引降級、來源無法讀取或日期異常可開查詢診斷核對。</li><li>切換語言保留查詢、頁碼、選取與閱讀位置；舊格式或原始診斷保留原文。</li></ol><figure><img class="manual-image" loading="lazy" src="Photo/generated/history-diagnostics-zh-TW.png" alt="圖 13：歷史查詢診斷，範例包含刻意建立的舊格式與損壞資料。" data-caption="圖 13：歷史查詢診斷，範例包含刻意建立的舊格式與損壞資料。"><figcaption>圖 13：歷史查詢診斷，範例包含刻意建立的舊格式與損壞資料。 </figcaption></figure><h3>App 診斷</h3><p>查看 App 事件與原始原因，適用保存失敗或文字刷新失敗。依目前故障使用「重試 App 保存」或「重試文字」；無待恢復項目時按鈕停用。App 診斷不等於各產品的測試失敗分析。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/diagnostics-zh-TW.png" alt="圖 14：App 診斷的事件清單、原文與重試入口。" data-caption="圖 14：App 診斷的事件清單、原文與重試入口。"><figcaption>圖 14：App 診斷的事件清單、原文與重試入口。 </figcaption></figure></section>
+      <section id="feedback"><h2>交班要留下什麼？</h2>
+<p>先告訴下一班<strong>哪幾片要留著、哪一步還沒做、誰會接手</strong>。例如「下午 2:10，2 號機第 1 片 PASS，第 2 片顯示 STOPPED。已拍照，等值班工程師核對第 2 片序號後決定是否重測。」</p>
+<h3>交班前逐項核對</h3>
+<div class="checklist"><label><input type="checkbox"> 空位、已測產品和待處理產品都已核對。</label><label><input type="checkbox"> 測試機目前在跑或已停止，下一班已知道。</label><label><input type="checkbox"> 已記下異常發生時間、位置、產品序號和畫面原文。</label><label><input type="checkbox"> 已核對警報、衝突及保存狀態；尚未解決的項目已指定接手人。</label></div>
+<h3>複製後貼到交班訊息，填入現場資料</h3>
+<div class="report-box"><textarea id="report-template" aria-label="交班單" rows="14" readonly>【B518 Log Solution 交班單】
+日期、時間、班別與時區：
+交班人／接班人／負責工程師：
+機台編號、專案、機型、程式版本：
+本輪編號（round_id，若有）：
+治具位置（Slot）、測試機通道、產品序號（SN）：
+測試機現在還在跑嗎？
+當時做了什麼？預期看到什麼？
+畫面實際顯示的文字和結果：
+哪些產品暫時保留？原因是什麼？
+已處理的步驟、警報、衝突和保存狀態：
+還要做什麼、誰處理、何時回報：
+附件（畫面、測試機原始 Log、Session 紀錄）：
+工程師補充（容量、位置對照、路徑、時間設定）：</textarea><button id="copy-report" type="button">複製交班單</button><span id="copy-status" aria-live="polite"></span></div>
+<p>勾選項目只方便當下核對。交接時請把處理進度寫進交班單，再貼到現場指定的交接管道。</p>
+<h3>工程師要查原因時，附哪些檔案？</h3>
+<p>按 ⚙️ →「事件與 Session」→「開啟 Session 紀錄」。Session 是程式為這次操作留下的資料夾。常用檔案有 <code>session.json</code>（設定）、<code>events.log</code>（操作經過）和 <code>results.csv</code>（各格結果）。測試機原始 Log 和本輪的處理紀錄另存，請分別附上。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/events-zh-TW.png" width="1360" height="1120" alt="圖 18：從「事件與 Session」找這次的檔案，也可以查以前發生過的事。" data-caption="圖 18：從「事件與 Session」找這次的檔案，也可以查以前發生過的事。"><figcaption>圖 18：從「事件與 Session」找這次的檔案，也可以查以前發生過的事。</figcaption></figure>
+<p>交班單若有欄位不確定，填「待核對」並寫下要找誰確認。請依工廠規定傳送序號與畫面，保留原始檔案方便追查。</p>
+</section>
 
-      <section id="retention"><h2>輪次紀錄保存與清理</h2><p>⚙️ →「保存期限」設定全域保存天數（正整數），保存後以畫面有效值為準。期限從可信的封存時間起算，不是每次查看的時間。未結束、待確認、保存未完成或不具可信封存條件的輪次不應當作一般過期輪次刪除。</p><figure><img class="manual-image" loading="lazy" src="Photo/generated/retention-zh-TW.png" alt="圖 15：全域輪次紀錄保存期限與清理摘要。" data-caption="圖 15：全域輪次紀錄保存期限與清理摘要。"><figcaption>圖 15：全域輪次紀錄保存期限與清理摘要。 </figcaption></figure><p>清理摘要顯示掃描／刪除／保留／失敗等處置及原因，無資料與清理失敗要分開判讀。此功能管理本工具輪次紀錄；不清理測試平台原始 Log、工程師配置、偏好或人工匯出檔。App 事件共用全域保存天數，但從各自原事件時間起算；輪次則從可信封存時間起算。</p></section>
+      <section id="history"><h2>怎麼查上一班的紀錄</h2>
+<p>假設上一班說「昨晚 8 點多，第 2 格跳出警報」。先問是哪一台機器，再從日期和時間找當時發生的事。</p>
+<ol class="steps">
+<li>按 ⚙️ →「事件與 Session」→「瀏覽歷史事件」。</li>
+<li>選日期範圍，按「查詢歷史紀錄」。跨午夜的班別要包含前後兩天。</li>
+<li>對照時間和輪次編號（round_id），選一筆看原因。查到同一天兩次停止時，用產品序號和輪次編號分辨。</li>
+<li>資料還在載入時可以先讀已顯示的頁面。按「重新整理歷史紀錄」可看到查詢後才新增的事件。</li>
+</ol>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/history-zh-TW.png" width="1920" height="1360" alt="圖 12：先選日期，再從清單選一筆，看下方的詳細內容。" data-caption="圖 12：先選日期，再從清單選一筆，看下方的詳細內容。"><figcaption>圖 12：先選日期，再從清單選一筆，看下方的詳細內容。</figcaption></figure>
+<h3>頁面一直載入，或查不到預期的紀錄</h3>
+<p>每次查詢會固定當時的清單，方便接班的人翻頁時繼續核對同一筆。要中止就按「取消查詢」。後面幾頁讀取失敗，可按「重試未完成頁面」。切換中英文會保留閱讀位置，舊紀錄可能只顯示原文。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/history-diagnostics-zh-TW.png" width="1920" height="1360" alt="圖 13：若看到「來源／日期異常」，選取一筆看哪個檔案讀不到、哪個日期有問題。" data-caption="圖 13：若看到「來源／日期異常」，選取一筆看哪個檔案讀不到、哪個日期有問題。"><figcaption>圖 13：若看到「來源／日期異常」，選取一筆看哪個檔案讀不到、哪個日期有問題。</figcaption></figure>
+<h3>主畫面下方的「App 診斷」能查什麼？</h3>
+<p>用它查程式自己遇到的問題。程式紀錄沒存好時，排除原因後按「重試 App 保存」。切換語言後有文字沒更新，按「重試文字」。若要找產品為什麼 FAIL，請對照測試機的紀錄。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/diagnostics-zh-TW.png" width="1800" height="1120" alt="圖 14：選擇發生問題的那一筆，將時間和原始錯誤一起交給工程師。" data-caption="圖 14：選擇發生問題的那一筆，將時間和原始錯誤一起交給工程師。"><figcaption>圖 14：選擇發生問題的那一筆，將時間和原始錯誤一起交給工程師。</figcaption></figure>
+</section>
 
-      <section id="comparison"><h2>歷史實機結果對照</h2><p class="note">下列為 2026-09-11 舊版產線照片，僅保留通道／Thread 與結果的實機對照。畫面與舊七格排列不代表目前 UI；配置可自訂映射，現場以有效配置為準。</p><p>下列照片將測試機 HMI 與 B518 Log Solution 並列。TE 應同時確認通道、產品 SN、結果與頂端 KVM 色帶是否一致；照片僅展示畫面可見的結果，不用來推論 FAIL 原因。</p>
-        <h3>FCT：測試機列號與 Log Solution Slot</h3><figure><img class="manual-image result-image" src="Photo/圖片_20260911165716_16_52.jpg" alt="FCT 測試機畫面與 B518 Log Solution 結果並列，顯示六個通道的 FAIL、PASS、NOTEST 與 SN 讀取失敗" data-caption="FCT 實機結果對照"><figcaption>圖 16：FCT 實機結果。測試機左側列號 0～5 依序對應 Log Solution Slot 1～6。</figcaption></figure>
-        <div class="table-wrap"><table><thead><tr><th>測試機列號</th><th>Log Solution</th><th>照片可見結果</th><th>產品 SN 顯示</th></tr></thead><tbody>
+      <section id="profiles"><h2>換線時怎麼設定工站</h2>
+<p>操作人員在主畫面選專案、機型即可。如果治具換了、通道順序變了，或測試機改存到別處，請負責設定的工程師依下列步驟調整。</p>
+<h3>工程師先備份，再修改</h3>
+<ol class="steps">
+<li>按 ⚙️ →「工程師配置」→「載入已保存配置」。核對要修改的專案與機型，用「匯出配置」留一份副本。</li>
+<li>選擇平台，填寫治具能放幾片（1–20）。設定畫面的位置對照。以 <code>1:1, 2:2</code> 為例，冒號左邊是測試機通道，右邊是畫面位置。每一路都要核對，避免把第 1 片的結果算到第 2 片。</li>
+<li>依<a href="#paths">資料夾和時間設定</a>填寫。按「📂 瀏覽」可在 macOS 看到隱藏資料夾，取消選取會保留原路徑。</li>
+<li>按「驗證草稿」檢查內容和路徑格式，再按「套用並保存」。保存失敗時，原本生效的設定會保留。</li>
+<li>在主畫面選回正確的專案和機型。用已知樣品試跑一輪，確認程式能讀到紀錄，並核對產品放在哪一格、結果就顯示在哪一格。</li>
+</ol>
+<p>例如路徑格式寫對了，但資料夾被移走，草稿仍可能通過。按「開始監控」時程式才會實際檢查能否讀取，所以換線後要用已知樣品試跑。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/configuration-zh-TW.png" width="1360" height="1120" alt="圖 5：核對位置和資料夾。這張圖使用範例路徑，請以本站實際位置為準。" data-caption="圖 5：核對位置和資料夾。這張圖使用範例路徑，請以本站實際位置為準。"><figcaption>圖 5：核對位置和資料夾。這張圖使用範例路徑，請以本站實際位置為準。</figcaption></figure>
+<p>一輪開始時，程式會記下這次使用的設定。中途修改只會影響後續輪次。搬到另一台電腦時，按「匯入配置」後要重新核對路徑。「重新載入部署配置」會重讀已保存的資料，請先處理還沒套用的草稿。</p>
+<p>負責工程師可以在 <code>~/Library/Application Support/B518LogSolution/preferences.json</code> 查到這台電腦上的設定。遇到已保存的配置和畫面不一致時，先備份，再比對兩邊的專案、機型與路徑。</p>
+</section>
+
+      <section id="paths"><h2>去哪裡找檔案、要等多久</h2>
+<p>測試機可能邊測邊寫一份進度紀錄，結束時再寫另一份結果檔。若找到進度卻找不到結果，就會看到已開測的通道一直在等。</p>
+<p class="note">這是 B482 的路徑範例。先核對本站測試機把檔案存在哪裡，再選相同的資料夾。</p>
+<div class="table-wrap"><table><thead><tr><th>平台／機型</th><th>即時來源</th><th>最終結果來源</th></tr></thead><tbody><tr><td>Atlas / DFU, FCT</td><td><code>/Users/gdlocal/Library/Logs/Atlas/active</code></td><td><code>/Users/gdlocal/Library/Logs/Atlas/unit-archive</code></td></tr><tr><td>BT</td><td><code>/vault/B482_RFTEST/TestData</code> （CaseInfo 選填，建議填）</td><td><code>/vault/B482_RFTEST/TestData</code></td></tr></tbody></table></div><p>先找一片剛測完的產品，在上方例子的兩個來源核對它的序號。Atlas 工站要能讀到測試中的進度和測完的結果。若欄位提示的名字和本站資料夾不同，以測試機實際寫檔位置為準。BT 的範例把測試資料和選填的進度檔放在同一個資料夾下。若測完才匯出結果，主畫面可能一直在等，甚至先跳出逾時警報。</p>
+<h3>三種時間上限各管什麼？</h3><p>以兩片一起測為例。第 1 片已經在測，第 2 片一直沒動。到了開始等待上限，第 2 片會顯示 NOTEST，第 1 片照常繼續。這時先核對第 2 格是否真的有放產品。</p>
+<div class="table-wrap"><table><thead><tr><th>設定</th><th>何時開始算</th><th>時間到會看到什麼</th></tr></thead><tbody>
+<tr><td>開始等待</td><td>按「開始監控」並受理時，包含準備時間。</td><td>還沒開始的位置顯示 NOTEST。若整批都沒看到活動或有效結果，程式停止收集並發出警報。</td></tr>
+<tr><td>測試上限</td><td>每格各自從第一次看到測試活動起算。</td><td>該格顯示 TIMEOUT，其他格繼續。進入 COMPLETING 時沿用原來的時間。</td></tr>
+<tr><td>整輪上限</td><td>和開始等待一起起算。</td><td>若還有產品沒測完，停止收集並發出警報。已完成的結果保留，沒開始的顯示 NOTEST，測到一半的顯示 TIMEOUT。</td></tr>
+</tbody></table></div>
+<p>以下是常見的預設秒數。現場以本站已套用的數值為準。當全部位置都已有結果，只剩人工核對衝突時，整輪上限就不再倒數。</p>
+<div class="table-wrap"><table><thead><tr><th>工站</th><th>開始等待</th><th>每格測試上限</th><th>整輪上限</th></tr></thead><tbody>
+<tr><td>DFU</td><td>30 秒</td><td>480 秒</td><td>7200 秒</td></tr>
+<tr><td>B518 / FCT</td><td>120 秒</td><td>480 秒</td><td>7200 秒</td></tr>
+<tr><td>BT</td><td>30 秒</td><td>240 秒</td><td>7200 秒</td></tr>
+</tbody></table></div>
+</section>
+
+      <section id="comparison"><h2>實例：機台編號和畫面位置</h2>
+<p class="note">這兩張舊照片用來練習對照編號。先找同一片的序號，再比對測試機和程式的結果。舊畫面每排七格，新版每排十格。現場依這台機器目前的位置設定核對。</p>
+<h3>FCT　為什麼第 0 列對應第 1 格？</h3>
+<p>這台測試機從 0 開始編號，程式從 1 開始。先找照片中顯示 PASS 的第 2 列，在右邊找第 3 格，再核對兩邊的序號。</p>
+<figure><img class="manual-image result-image" src="Photo/圖片_20260911165716_16_52.jpg" alt="圖 16：這台測試機的第 0～5 列對應第 1～6 格。第 3 列顯示 NOTSET，右側第 4 格顯示 NOTEST。" data-caption="圖 16：這台測試機的第 0～5 列對應第 1～6 格。第 3 列顯示 NOTSET，右側第 4 格顯示 NOTEST。"><figcaption>圖 16：這台測試機的第 0～5 列對應第 1～6 格。第 3 列顯示 NOTSET，右側第 4 格顯示 NOTEST。</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>測試機列號</th><th>Log Solution</th><th>照片可見結果</th><th>產品 SN 顯示</th></tr></thead><tbody>
           <tr><td>0</td><td>Slot 1</td><td><span class="state fail">FAIL</span></td><td>HK5HVH6ZH7300003YV</td></tr>
           <tr><td>1</td><td>Slot 2</td><td><span class="state fail">FAIL</span></td><td>SN 讀取失敗</td></tr>
           <tr><td>2</td><td>Slot 3</td><td><span class="state pass">PASS</span></td><td>HK5HVH6YXFQ00003YV</td></tr>
           <tr><td>3</td><td>Slot 4</td><td><span class="state notest">NOTEST</span></td><td>空白</td></tr>
           <tr><td>4</td><td>Slot 5</td><td><span class="state fail">FAIL</span></td><td>HK5HVH6ZBB700003YV</td></tr>
           <tr><td>5</td><td>Slot 6</td><td><span class="state fail">FAIL</span></td><td>SN 讀取失敗</td></tr>
-        </tbody></table></div><p class="note">照片中測試機第 3 列使用 <code>NOTSET</code>，Log Solution 顯示 <code>NOTEST</code>；兩者在此對照中都代表該通道沒有測試結果。</p>
-        <h3>BT：測試機 Thread、CSV 與 Log Solution Slot</h3><figure><img class="manual-image result-image" src="Photo/圖片_20260911165718_18_52.jpg" alt="BT 測試機四個 Thread 均顯示 PASSED，右側 B518 Log Solution 四個 Slot 均顯示 PASS" data-caption="BT 實機結果對照"><figcaption>圖 17：BT 實機結果。照片中的 TestThread 1～4 均為 PASSED，Log Solution Slot 1～4 均為 PASS。</figcaption></figure>
-        <div class="table-wrap"><table><thead><tr><th>測試機</th><th>TestData CSV</th><th>Log Solution</th><th>照片可見結果</th></tr></thead><tbody>
+        </tbody></table></div>
+<p class="note">照片中測試機第 3 列使用 <code>NOTSET</code>，Log Solution 顯示 <code>NOTEST</code>；兩者在此對照中都代表該通道沒有測試結果。</p>
+<h3>BT　同一個位置為什麼有三個名字？</h3>
+<p>這台機器把第 1 路叫 TestThread 1，寫到檔案時用 Thread0，程式畫面顯示 Slot 1。核對這三個名稱，就能從畫面找回正確的原始紀錄。</p>
+<figure><img class="manual-image result-image" src="Photo/圖片_20260911165718_18_52.jpg" alt="圖 17：這批有 4 片，測試機上的 PASSED 對應右側各格的 PASS。" data-caption="圖 17：這批有 4 片，測試機上的 PASSED 對應右側各格的 PASS。"><figcaption>圖 17：這批有 4 片，測試機上的 PASSED 對應右側各格的 PASS。</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>測試機</th><th>TestData CSV</th><th>Log Solution</th><th>照片可見結果</th></tr></thead><tbody>
           <tr><td>TestThread 1</td><td>Thread0</td><td>Slot 1</td><td><span class="state pass">PASSED / PASS</span></td></tr>
           <tr><td>TestThread 2</td><td>Thread1</td><td>Slot 2</td><td><span class="state pass">PASSED / PASS</span></td></tr>
           <tr><td>TestThread 3</td><td>Thread2</td><td>Slot 3</td><td><span class="state pass">PASSED / PASS</span></td></tr>
           <tr><td>TestThread 4</td><td>Thread3</td><td>Slot 4</td><td><span class="state pass">PASSED / PASS</span></td></tr>
         </tbody></table></div>
-      </section>
+</section>
 
-      <section id="feedback"><h2>回報與保存證據</h2><figure><img class="manual-image" loading="lazy" src="Photo/generated/events-zh-TW.png" alt="圖 18：事件與 Session 頁，可檢視事件並開啟 Session／歷史查詢。" data-caption="圖 18：事件與 Session 頁，可檢視事件並開啟 Session／歷史查詢。"><figcaption>圖 18：事件與 Session 頁，可檢視事件並開啟 Session／歷史查詢。 </figcaption></figure><p>透過「開啟 Session 紀錄」取得資料夾；常用檔案包含 session.json、events.log、results.csv，輪次稽核另有自己的保存資料。Session 不會複製原始測試 Log。回報時另外附來源 Log，且先記下發生時間、版本、專案／機型與 round_id。</p><div class="checklist"><label><input type="checkbox"> 專案／機型／容量與映射正確</label><label><input type="checkbox"> 準備完成後才啟動 ATE</label><label><input type="checkbox"> Slot、SN、結果與原始 Log 一致</label><label><input type="checkbox"> 警報、衝突、保存與復位各自處理完</label><label><input type="checkbox"> KVM 使用目前十格／兩排配置契約</label></div><div class="report-box"><textarea id="report-template" rows="14" readonly>【B518 Log Solution 回報】
-程式版本：
-發生時間／時區：
-專案／機型／平台：
-round_id：
-容量／映射：
-Slot／來源通道／SN：
-設定路徑與期限：
-操作步驟：
-預期／實際結果：
-待確認／保存狀態：
-已附：畫面、Session、輪次稽核、原始 Log
-其他觀察：</textarea><button id="copy-report" type="button">複製回報範本</button><span id="copy-status" aria-live="polite"></span></div></section>
+      <section id="retention"><h2>要把紀錄留多久？</h2>
+<p>工程師從 ⚙️ →「保存期限」輸入要保留的天數，例如填 30 就是 30 天。按「保存設定」後，再看一次畫面上實際生效的天數。這個設定會影響所有工站的本機紀錄。</p>
+<figure><img class="manual-image" loading="lazy" src="Photo/generated/retention-zh-TW.png" width="1360" height="1120" alt="圖 15：先看目前保存幾天，再看最近一次清理刪了幾筆、保留幾筆，以及是否有錯誤。" data-caption="圖 15：先看目前保存幾天，再看最近一次清理刪了幾筆、保留幾筆，以及是否有錯誤。"><figcaption>圖 15：先看目前保存幾天，再看最近一次清理刪了幾筆、保留幾筆，以及是否有錯誤。</figcaption></figure>
+<p>程式整理並存好整批紀錄後，才從封存時間開始算天數。打開紀錄查看不會延長保存時間。若還在測、有人要確認、尚未存完，或封存時間無法核實，程式會先保留這一輪。程式自己的事件則從各筆事件發生當天起算。</p>
+<p>清理範圍限於本工具管理的紀錄。測試機上的原始 Log、工程師配置、偏好和手動匯出的檔案，要另外依現場規定管理。看到清理失敗時，記下畫面上的原因再交給工程師。</p>
+<p>清理摘要會列出掃描、刪除、保留和失敗的筆數。刪除 0 筆有兩種可能。先看是否有失敗項目，再看保留原因，就能分辨是沒有過期紀錄，還是清理時遇到問題。</p>
+</section>
 
-      <section id="developer"><h2>資料流與狀態責任</h2><div class="flow" role="img" aria-label="App data flow"><div>配置快照</div><b>→</b><div>Platform Adapter</div><b>→</b><div>RoundCoordinator</div><b>→</b><div>UI / KVM / Audit / Session</div></div><p>Adapter 解析平台 Log 與來源證據；RoundCoordinator 統一處理輪次、期限、衝突、停止、取消及結果可用性；UI 使用共同快照更新畫面。App 事件、輪次稽核、Session 保存完整性與產品 PASS／FAIL 是不同判斷。</p><div class="table-wrap"><table><thead><tr><th>模組</th><th>用途</th></tr></thead><tbody><tr><td><code>machine_profiles.py</code></td><td>版本化配置、驗證、遷移與保存。</td></tr><tr><td><code>monitoring_round.py</code></td><td>共同輪次協調與事件。</td></tr><tr><td><code>log_monitoring.py / platform_registry.py</code></td><td>來源監控、平台解析與擴充點。</td></tr><tr><td><code>kvm_display_contract.py</code></td><td>KVM 幾何與整輪標記契約。</td></tr><tr><td><code>historical_event_query.py</code></td><td>固定查詢、分頁、診斷與恢復。</td></tr><tr><td><code>audit_records.py / round_retention.py / app_event_store.py</code></td><td>稽核、保存／封存及清理。</td></tr></tbody></table></div><p>核心不控制 ATE、Arduino、USB 或 TCP，也不在正常監控時自動截圖。手冊素材是開發用測試腳本額外產生，不增加產線 App 的截圖依賴。</p></section>
+      <section id="kvm"><h2>黑白方格和色帶怎麼讀</h2>
+<p>現場人員可以直接讀下面的文字。上位機靠畫面上固定的黑白方格判斷進度。切換語言或捲動畫面時，方格和色帶都留在原位。</p>
+<h3>左組看進度，右組看畫面有沒有更新</h3>
+<p>機型下方靠右有兩組方格，每組四小格。左邊這組顯示整批進度。右邊這組每半秒變換一次圖案，即使待命也會動。它就像畫面的心跳，讓上位機檢查畫面是否持續更新。開測前請看左組。</p>
+<div class="table-wrap"><table><thead><tr><th>左組圖案</th><th>黑格在哪裡</th><th>代表什麼</th></tr></thead><tbody>
+<tr><td><span class="marker-sample" aria-hidden="true">■□<br>□■</span></td><td>左上和右下</td><td>待命，可以準備下一輪。</td></tr>
+<tr><td><span class="marker-sample" aria-hidden="true">□■<br>□■</span></td><td>右邊兩格</td><td>準備中，請等。</td></tr>
+<tr><td><span class="marker-sample" aria-hidden="true">■■<br>□□</span></td><td>上面兩格</td><td>監控中，可以依流程開測。</td></tr>
+<tr><td><span class="marker-sample" aria-hidden="true">■□<br>■□</span></td><td>左邊兩格</td><td>待確認，先查原因。</td></tr>
+<tr><td><span class="marker-sample" aria-hidden="true">□■<br>■□</span></td><td>右上和左下</td><td>本輪完成，核對每格結果。</td></tr>
+<tr><td><span class="marker-sample" aria-hidden="true">□□<br>■■</span></td><td>下面兩格</td><td>人工停止，上位機可讀這一輪的結果。另行核對 STOPPED 的產品。</td></tr>
+</tbody></table></div>
+<h3>工程師核對色帶時</h3>
+<p>依 KVM 顯示規格 1.3，每排固定十格。容量 1–10 顯示一排，11–20 顯示兩排。第一排對應位置 1–10，第二排對應 11–20，超出容量的格子固定黑色。用已知結果核對上位機讀到的格位與本站畫面是否一致。</p>
+<p>底部時間從程式接受開始要求算到停止收集紀錄，包含準備時間。後續核對和重試保存花的時間不計入。測試機實際幾點開測，請查測試機原始紀錄。</p>
+<p>主視窗寬度固定為 376 點。切換語言後再核對一次畫面四角、黑白方格與色帶。若本站使用其他辨識程式，請工程師確認它支援 KVM 1.3 的排列。</p>
+</section>
 
-      <section id="maintenance"><h2>文件版本與素材範圍</h2><p>文件更新：2026-12-29；適用原始碼版本 0.1.0。新圖片記錄於 Photo/generated/manifest.json，包含來源 commit、工作目錄狀態、測試、語言、像素與 SHA-256。以 NSWindow.contentView 擷取實際 Tk 內容，不涵蓋原生系統選單、視窗遮擋、前景焦點或實體 KVM 驗收。</p><p>整個 Manual/ 可離線轉發，請連同 Photo、CSS 與 JavaScript 一起提供。圖片可點擊放大；列印使用目前語言。維護流程、情境清單與驗證結果在原始碼專案 docs/manual/，不放入轉發包。</p></section>
+      <section id="developer"><h2>為什麼要先等、再核對？</h2>
+<h3>如果上次的檔案還在，程式怎麼分辨？</h3>
+<p>按開始時，程式先記下當時已經有哪些檔案，也記下這次用的專案、機型與位置對照。接下來再比對新出現的測試紀錄。這樣即使下一班改了設定，回頭查這一批時，仍知道當時用的是哪一套。</p>
+<h3>為什麼看到結果還要等？</h3>
+<p>假設第 1 格先收到 PASS，後來又收到 FAIL。程式會把兩份都留下，讓人查哪一份屬於這次。其餘位置仍可繼續收集。所有位置都有結果後，即使已停止讀檔，仍要等衝突處理完，上位機才可取用。</p>
+<p>每次更新畫面，程式會用同一份輪次資料畫出各格結果、上方狀態標記和下方文字。這讓操作員和上位機能判讀同一輪的進度。</p>
+<details><summary>工程師要查程式時，從哪裡開始？</summary>
+<p>先看哪一步出現落差。例如測試機有紀錄、畫面沒有，先查資料夾和讀檔規則。畫面正確、上位機讀錯位置，再查黑白標記和格位。</p>
+<div class="table-wrap"><table><thead><tr><th>現象</th><th>先查哪裡</th><th>程式檔案</th></tr></thead><tbody>
+<tr><td>位置不對</td><td>核對該專案的通道和治具位置。</td><td><code>machine_profiles.py</code></td></tr>
+<tr><td>有檔案卻沒更新</td><td>核對是哪個平台、讀了哪個檔案，以及怎麼判定屬於本輪。</td><td><code>log_monitoring.py / platform_registry.py</code></td></tr>
+<tr><td>結果仍在等待</td><td>查開始時間、逾時、人工停止、待確認與取消的經過。</td><td><code>monitoring_round.py</code></td></tr>
+<tr><td>文字和黑白方格不同</td><td>比對同一次更新時的輪次狀態、標記和底部文字。</td><td><code>b518_log_solution.py / kvm_display_contract.py</code></td></tr>
+<tr><td>查不到舊紀錄</td><td>核對查詢範圍、分頁、原始檔和警示。</td><td><code>historical_event_query.py</code></td></tr>
+<tr><td>紀錄沒存好</td><td>分別查程式本身的錯誤、本輪操作歷程、封存與清理。</td><td><code>audit_records.py / round_retention.py / app_event_store.py</code></td></tr>
+</tbody></table></div>
+
+</details>
+<details><summary>查詢人工停止紀錄時，manual_stop 代表什麼？</summary><p><code>manual_stop</code> 表示有人停止這一輪。請查同一個輪次編號下每格的結果，核對有沒有 STOPPED。若有人按取消，還能從紀錄查到取消的經過。輪次紀錄回答「當時怎麼處理」，Session 檔案提供這次操作留下的資料，產品是否通過則看各格判定。</p></details>
+<p>Log Solution 讀取測試紀錄。測試機、治具、Arduino、USB 和網路連線（TCP）的動作分別由現場設備和控制程式負責。交班時請主動保存異常畫面，平常監控只收紀錄，不會自動拍照。</p>
+</section>
+
+      <section id="maintenance"><h2>手冊版本與離線使用</h2><p>手冊更新於 2026-12-30，適用 B518 Log Solution 0.1.0。請先解壓縮，再開啟 <code>Manual/index.html</code>。右上角可切換語言，點圖片可放大，按 Esc 返回。</p>
+<p>轉交時請傳完整 ZIP。現場可單獨列印<a href="B518-Quick-Guide-zh-TW.pdf">繁中交班速查表</a>或<a href="B518-Quick-Guide-en.pdf">英文交班速查表</a>，把未完成事項填在最下方。</p>
+<p>畫面範例使用測試用的序號、路徑與模擬故障。圖 16、17 是早期實機照片。現場的資料夾、治具位置與時間設定請以本站為準。</p>
+<details><summary>維護人員如何查這些截圖的來源？</summary><p>參閱 <code>Photo/generated/manifest.json</code>，裡面列出每張圖的版本、測試名稱、語言、尺寸及檔案校驗值。截圖只涵蓋程式視窗。要確認實體 KVM 讀到的畫面，需到機台上核對。重拍與驗證步驟在專案的 <code>docs/manual/</code>。</p></details>
+</section>
     </main>
   </div>
   <dialog id="image-dialog"><button class="close-dialog" type="button" aria-label="關閉放大圖片">×</button><img id="dialog-image" alt=""><p id="dialog-caption"></p></dialog>
