@@ -75,6 +75,14 @@ async function main() {
       await page.emulateMedia({ media: 'print' });
       if (await page.locator('.language-switch').isVisible()) throw new Error('Print language switch');
       await page.emulateMedia({ media: 'screen' });
+      // At phone width the Stop table and its action labels should stay in the same chapter.
+      await page.locator('#rounds').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }));
+      const target = language === 'en' ? 'zh-Hant' : 'en';
+      await page.locator(`[data-language="${target}"]`).click();
+      await page.waitForURL(
+        (url) => url.searchParams.get('lang') === target && url.hash === '#rounds',
+        { timeout: 5000 },
+      );
       await page.setViewportSize({ width: 1440, height: 1000 });
       results.push(check);
     }
@@ -96,7 +104,7 @@ async function main() {
       {
         results,
         checks: ['offline images', 'desktop/mobile overflow', 'image dialog/Escape',
-          'clipboard denial fallback and report selection', 'mobile nav', 'print styles', 'language anchor', 'no JavaScript'],
+          'clipboard denial fallback and report selection', 'mobile nav', 'mobile language anchor for Stop', 'print styles', 'language anchor', 'no JavaScript'],
         errors,
       },
       null,

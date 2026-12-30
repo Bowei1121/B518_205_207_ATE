@@ -2,6 +2,17 @@
 
 閱讀與離線轉發入口為 `Manual/index.html`（繁中）及 `Manual/index-en.html`（英文）；`docs/manual/` 保存維護流程、摘要與證據。兩版共用 CSS、JavaScript 與圖片，章節 ID／順序相同，停用 JavaScript 仍可閱讀。
 
+## 2026-12-30 現場交接版
+
+- 首頁 `#handover` 是機台旁速查表，接著依操作、異常、交班及工程師設定排序。兩種語言保留相同章節 ID。圖號沿用前版，方便拿著舊交班紀錄查圖。現場照片及原始 HMI 圖均沿用，更新了說明文字、放大圖說及交班單。
+- 更新首頁後，先用下列指令重建兩份速查表，再驗證 HTML 及打包。列印程式使用驗證手冊的同一套 Chrome 與 Playwright。需在 repo 根目錄執行，必要時設定 `NODE_PATH`。每語產出單張 A4，交付前核對字型、換行、按鈕與交接欄位。
+
+```zsh
+node "B518 Log Solution/scripts/print_quick_guides.cjs"
+node "B518 Log Solution/scripts/verify_manual.cjs"
+python3 "B518 Log Solution/scripts/package_manual.py"
+```
+
 ## 2026-12-29 更新
 
 - [繁中手冊](../../Manual/index.html)與[英文手冊](../../Manual/index-en.html)共用[截圖目錄](../../Manual/Photo/generated/)與 [manifest](../../Manual/Photo/generated/manifest.json)。每版引用 21 張 HMI 圖和 2 張歷史照片。
@@ -65,7 +76,7 @@ Playwright 需在 Node 的模組搜尋路徑；使用 bundled runtime 時設定 
 
 打包前執行 `python3 "B518 Log Solution/scripts/package_manual.py"`，核對兩語章節、離線資源、圖片 SHA-256 與 ZIP 逐檔內容。
 
-轉發須提供整個 `Manual/`。不包含維護紀錄、測試原始證據或 `.DS_Store`。本機交付包為 `B518_Log_Solution_Manual_2026-12-29.zip`，依 `.gitignore` 不提交。新素材位於全域忽略圖片規則內；須用 `git add -f Manual/Photo/generated/*.png` 明確提交。只提交已檢查過的交付圖，不批次加入所有原始驗收截圖。
+轉發須提供整個 `Manual/`。不包含維護紀錄、測試原始證據或 `.DS_Store`。本機交付包為 `B518_Log_Solution_Manual_2026-12-30.zip`，依 `.gitignore` 不提交。新素材位於全域忽略圖片規則內；須用 `git add -f Manual/Photo/generated/*.png` 明確提交。只提交已檢查過的交付圖，不批次加入所有原始驗收截圖。
 
 ## 2026-10-19 更新
 

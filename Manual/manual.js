@@ -25,18 +25,20 @@
   }
 
   const messages = language === 'en' ? {
-    copied: 'Copied. Paste the template into WeChat.',
+    copied: 'Copied. Paste the form into your shift message.',
     fallback: 'Text selected. Press Command+C on Mac or Ctrl+C on Windows to copy.',
     enlarge: 'Enlarge image: '
   } : {
-    copied: '已複製，可貼到 WeChat。',
+    copied: '已複製，可貼到交班訊息。',
     fallback: '已選取文字，請按 Command+C（Mac）或 Ctrl+C（Windows）複製。',
     enlarge: '放大圖片：'
   };
   const languageLinks = document.querySelectorAll('[data-language]');
   const sections = Array.from(document.querySelectorAll('main section[id]'));
   const currentSection = () => {
-    const boundary = (document.querySelector('.language-switch')?.getBoundingClientRect().bottom || 0) + 24;
+    // Browser anchor scrolling rounds the target position to a screen pixel.
+    const switchBottom = document.querySelector('.language-switch')?.getBoundingClientRect().bottom || 0;
+    const boundary = Math.ceil(switchBottom + 24);
     let current = '';
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= boundary) current = section.id;
